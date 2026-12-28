@@ -167,6 +167,132 @@ button{cursor:pointer}
  .flyer-info h2{font-size:16px}
  .hero-overlay h2{font-size:23px}
 }
+ 
+/* ONE COMBINED WILDLIFE AND PRODUCT SLIDER */
+.combined-slider{
+ height:390px;
+ position:relative;
+ overflow:hidden;
+ margin-bottom:15px;
+ border:3px solid #d3a743;
+ border-radius:19px;
+ background:linear-gradient(145deg,#365d2d,#b1cf65);
+ box-shadow:0 5px 13px #526c36;
+}
+.combined-background{
+ position:absolute;
+ inset:0;
+ background-size:cover;
+ background-position:center;
+ transition:background-image .5s;
+}
+.combined-overlay{
+ position:absolute;
+ inset:0;
+ padding:13px;
+ background:linear-gradient(180deg,#142e1680,#142e1688);
+}
+.combined-heading{text-align:center}
+.combined-heading h2{
+ color:#fff1a9;
+ font-size:23px;
+ text-shadow:2px 3px 5px #222;
+}
+.combined-heading p{
+ color:white;
+ font-size:10px;
+ font-weight:bold;
+ margin-top:5px;
+}
+.combined-heading span{
+ display:inline-block;
+ margin-top:7px;
+ padding:6px 15px;
+ border-radius:20px;
+ background:linear-gradient(120deg,#ffe78b,#c18b30);
+ color:#573c16;
+ font-size:10px;
+ font-weight:900;
+}
+.combined-product{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin-top:12px;
+ padding:10px;
+ height:230px;
+ border:2px solid #d3a743;
+ border-radius:15px;
+ background:linear-gradient(135deg,#d9eaf1ee,#b8d98bee 55%,#709c3bee);
+}
+.combined-animal{
+ width:40%;
+ display:grid;
+ place-items:center;
+ height:190px;
+ font-size:100px;
+ filter:drop-shadow(8px 12px 6px #334b3477);
+}
+.combined-details{
+ flex:1;
+ min-width:0;
+ color:#fff;
+}
+.combined-details small{
+ font-size:8px;
+ font-weight:900;
+ color:#fff4bc;
+}
+.combined-details h3{
+ font-size:19px;
+ margin:6px 0;
+ color:#fff;
+ text-shadow:1px 2px 4px #344c27;
+}
+.combined-details p{
+ font-size:10px;
+ font-weight:bold;
+ margin-top:7px;
+}
+#combinedPrice{
+ display:block;
+ font-size:19px;
+ color:#fff4b4;
+ margin-top:9px;
+}
+#combinedTotal{
+ margin-top:8px;
+ padding:8px;
+ border-radius:9px;
+ background:linear-gradient(135deg,#fff1bd,#d9b65b);
+ color:#5d431b;
+ font-size:10px;
+ font-weight:900;
+}
+#combinedPoints{color:white}
+.combined-dots{
+ display:flex;
+ justify-content:center;
+ gap:6px;
+ margin-top:9px;
+}
+.combined-dot{
+ width:7px;
+ height:7px;
+ border-radius:10px;
+ background:#ffffff88;
+}
+.combined-dot.active{
+ width:20px;
+ background:#ffe38b;
+}
+@media(max-width:370px){
+ .combined-slider{height:370px}
+ .combined-product{height:215px}
+ .combined-animal{font-size:75px}
+ .combined-details h3{font-size:16px}
+}
+
 </style>
 </head>
 
@@ -267,42 +393,69 @@ button{cursor:pointer}
 <!-- HOME -->
 <section id="Home" class="page active">
 
- <!-- ORIGINAL EVENING WILDLIFE BANNER -->
- <div class="wildlife-hero">
-  <div class="wildlife-bg-slide active" style="background-image:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1000')"></div>
-  <div class="wildlife-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1000')"></div>
-  <div class="wildlife-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=1000')"></div>
-  <div class="wildlife-bg-slide" style="background-image:url('https://images.unsplash.com/photo-1534567110243-8875d64ca8ff?w=1000')"></div>
-  <div class="hero-overlay">
-   <h2>SCJ WILDLIFE</h2>
-   <p>DISCOVER THE BEAUTY OF WILD ANIMALS</p>
-   <span>WELCOME TO SCJ</span>
+ <!-- ONE COMBINED WILDLIFE + PRODUCT SLIDER -->
+ <div class="combined-slider" id="combinedSlider">
+
+  <div class="combined-background" id="combinedBackground"></div>
+  <div class="combined-overlay">
+
+   <div class="combined-heading">
+    <h2>SCJ WILDLIFE</h2>
+    <p>DISCOVER THE BEAUTY OF WILD ANIMALS</p>
+    <span>WELCOME TO SCJ</span>
+   </div>
+
+   <div class="combined-product">
+    <div class="combined-animal" id="combinedAnimal">🦁</div>
+
+    <div class="combined-details">
+     <span id="combinedSeries">L-SERIES</span>
+     <h2 id="combinedName">L1 LION</h2>
+
+     <div class="combined-info">
+      <p>💰 Price: <strong id="combinedPrice">12,000 UGX</strong></p>
+      <p>⭐ Points: <strong id="combinedPoints">120 PTS</strong></p>
+      <p>📅 Daily: <strong id="combinedDaily">1,500 UGX</strong></p>
+      <p>🎁 Total: <strong id="combinedTotal">22,500 UGX</strong></p>
+     </div>
+    </div>
+   </div>
+
+   <div class="combined-dots" id="combinedDots"></div>
+
   </div>
  </div>
 
- <!-- EIGHT PRODUCT FLYERS SLIDE BELOW WILDLIFE BANNER -->
- <div class="flyer-slider" id="productSlider">
-  <div id="flyerSlides"></div>
-  <div class="flyer-dots" id="flyerDots"></div>
- </div>
-
+ <!-- WALLET -->
  <div class="summary">
   <div class="wallet-summary">
-   <div class="balance-row"><span>💰 MY BALANCE</span><strong id="balance">0 UGX</strong></div>
+   <div class="balance-row">
+    <span>💰 MY BALANCE</span>
+    <strong id="balance">0 UGX</strong>
+   </div>
+
    <div class="wallet-divider"></div>
-   <div class="balance-row"><span>⭐ MY POINTS</span><strong id="pointsBalance">0 PTS</strong></div>
+
+   <div class="balance-row">
+    <span>⭐ MY POINTS</span>
+    <strong id="pointsBalance">0 PTS</strong>
+   </div>
   </div>
  </div>
 
+ <!-- WELCOME BONUS -->
  <div class="welcome-card">
   <div class="welcome-emoji">🥳</div>
   <h2>WELCOME BONUS</h2>
   <div class="bonus-amount">5,000 UGX</div>
-  <div class="bonus-points">⭐ 5,000 POINTS</div>
+  <div class="bonus-points">⭐ 50 PTS</div>
   <p>Welcome to SCJ Wildlife! Start your journey with us.</p>
-  <button class="welcome-button" onclick="takeWelcomeBonus()">TAKE YOUR WELCOME BONUS</button>
+  <button class="welcome-button" onclick="takeWelcomeBonus()">
+   TAKE YOUR WELCOME BONUS
+  </button>
  </div>
 
+ <!-- CATEGORIES -->
  <div class="categories">
   <button class="active" onclick="filterProducts('All',this)">🐾 ALL</button>
   <button onclick="filterProducts('L-Series',this)">🦁 LIONS</button>
@@ -312,6 +465,7 @@ button{cursor:pointer}
 
  <h2 class="section-title">🌿 WILD ANIMAL COLLECTION</h2>
  <div id="productList"></div>
+
 </section>
 
 <!-- PRODUCTS -->
