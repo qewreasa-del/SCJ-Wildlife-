@@ -208,9 +208,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
    <p class="auth-message" id="registerMessage"></p>
 
    <div class="auth-switch">
-    Already have an account?
-    <button type="button" onclick="showLogin()">LOGIN</button>
-   </div>
+  Already have an account?
+  <button type="button"
+    onclick="
+      document.getElementById('registerForm').classList.add('hidden');
+      document.getElementById('loginForm').classList.remove('hidden');
+    ">
+    LOGIN
+  </button>
+</div>
   </form>
 
 
@@ -241,11 +247,14 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
    </div>
 
    <div class="auth-switch">
-    Don't have an account?
-    <button type="button" onclick="showRegister()">CREATE ACCOUNT</button>
-     <button type="button" onclick="alert('BUTTON WORKS')">
-  CREATE ACCOUNT
-     </button>
+  Don't have an account?
+  <button type="button"
+    onclick="
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerForm').classList.remove('hidden');
+    ">
+    CREATE ACCOUNT
+  </button>
    </div>
 
   </form>
