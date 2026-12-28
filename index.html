@@ -349,6 +349,13 @@ alert('SCJ TEST — PAGE SCRIPT IS RUNNING');
 const SUPABASE_URL = 'https://ugxzgvcreeeikhknxzzu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_loyjm2bHotKZ5wnrvDN5bA_RLlnSDkW';
 
+if (!window.supabase) {
+  alert('ERROR: Supabase library did not load.');
+  throw new Error('Supabase library is missing.');
+}
+
+alert('SUCCESS: Supabase library loaded.');
+
 const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
