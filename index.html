@@ -505,16 +505,25 @@ async function registerMember(e){
 
 registerForm.addEventListener('submit',registerMember);
   
-async function loginMember(e){
+
+async function loginMember(e) {
   e.preventDefault();
 
   const identity = loginIdentity.value.trim();
   const password = loginPassword.value;
 
-  loginMessage.textContent = 'Signing in...';
+  if (!identity || !password) {
+    loginMessage.textContent = 'Enter your username and password.';
+    return;
+  }
+
+  const loginButton = loginForm.querySelector('button[type="submit"]');
+  loginButton.disabled = true;
+  loginButton.textContent = 'SIGNING IN...';
+  loginMessage.textContent = 'Connecting to SCJ...';
 
   try {
-    const {data, error} = await supabase.functions.invoke(
+    const { data, error } = await supabase.functions.invoke(
       'quick-handler',
       {
         body: {
@@ -525,31 +534,41 @@ async function loginMember(e){
       }
     );
 
-    if(error) throw error;
+    if (error) throw error;
 
-    if(!data || !data.success || !data.session){
+    if (!data || !data.success || !data.session) {
       throw new Error(
-        data?.error || data?.message || 'Login failed.'
+        data?.error || data?.message || 'Login failed. Check your details.'
       );
     }
 
-    const {error: sessionError} = await supabase.auth.setSession({
+    const { error: sessionError } = await supabase.auth.setSession({
       access_token: data.session.access_token,
       refresh_token: data.session.refresh_token
     });
 
-    if(sessionError) throw sessionError;
+    if (sessionError) throw sessionError;
+
+    loginMessage.textContent = 'Login successful. Loading your account...';
 
     await openDashboard();
 
-    // Keep the username and password visible if login fails
-
-  } catch(error) {
+  } catch (error) {
     console.error('SCJ login error:', error);
+
+    // Restore the entered details if login fails.
+    loginIdentity.value = identity;
+    loginPassword.value = password;
+
     loginMessage.textContent =
-      error.message || 'Login failed. Please try again.';
+      'LOGIN ERROR: ' + (error.message || 'Please try again.');
+
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = 'LOGIN';
   }
 }
+
 
 loginForm.addEventListener('submit', loginMember);
 
