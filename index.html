@@ -550,10 +550,214 @@ async function loadProducts(){
     earningsTotal:Number(row.projected_earnings),
     totalReceived:Number(row.projected_total)
   }));
+    window.scjLoadedProducts=loaded;
 
   renderProducts(loaded,'productList');
   renderProducts(loaded,'productList2');
       }
+  // PRODUCT DISPLAY AND DETAILS
+
+function renderProducts(items,containerId){
+  const container=document.getElementById(containerId);
+  if(!container)return;
+
+  if(!items || items.length===0){
+    container.innerHTML='<div class="panel">No products found.</div>';
+    return;
+  }
+
+  container.innerHTML=items.map((p,i)=>`
+    <div class="product-card">
+      <div class="card-main">
+        <div class="animal-stage">
+          <div class="animal-model">${escapeHTML(p.animal)}</div>
+          <span class="model-label">SCJ WILDLIFE</span>
+        </div>
+        <div class="details">
+          <div class="product-heading">
+            <h3>${escapeHTML(p.name)}</h3>
+            <span>${escapeHTML(p.series)}</span>
+          </div>
+          <div class="info-row">
+            <span>Price</span>
+            <strong>${money(p.price)}</strong>
+          </div>
+          <div class="info-row">
+            <span>Points</span>
+            <strong>${Number(p.points).toLocaleString()} PTS</strong>
+          </div>
+          <div class="info-row">
+            <span>Duration</span>
+            <strong>${p.days} Days</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="income-boxes">
+        <div class="income-box">
+          <h4>DAILY INCOME (PROJECTED)</h4>
+          <p>${money(p.daily)}</p>
+        </div>
+        <div class="income-box">
+          <h4>PROJECTED EARNINGS</h4>
+          <p>${money(p.earningsTotal)}</p>
+        </div>
+        <div class="income-box total-box">
+          <h4>PROJECTED TOTAL</h4>
+          <p>${money(p.totalReceived)}</p>
+        </div>
+      </div>
+
+      <button class="buy-button" data-product-index="${i}">
+        🐾 VIEW ANIMAL DETAILS
+      </button>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('[data-product-index]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const product=items[Number(button.dataset.productIndex)];
+      openProductModal(product);
+    });
+  });
+}
+
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function openProductModal(p){
+  document.getElementById('modalTitle').textContent=p.name;
+  document.getElementById('modalAnimal').textContent=p.animal;
+
+  document.getElementById('modalMetrics').innerHTML=`
+    <div class="modal-metric">
+      <span>Package price</span>
+      <strong>${money(p.price)}</strong>
+    </div>
+    <div class="modal-metric">
+      <span>Points</span>
+      <strong>${Number(p.points).toLocaleString()} PTS</strong>
+    </div>
+    <div class="modal-metric">
+      <span>Daily projected income</span>
+      <strong>${money(p.daily)}</strong>
+    </div>
+    <div class="modal-metric">
+      <span>Duration</span>
+      <strong>${p.days} Days</strong>
+    </div>
+    <div class="modal-metric">
+      <span>Projected earnings</span>
+      <strong>${money(p.earningsTotal)}</strong>
+    </div>
+    <div class="modal-metric">
+      <span>Projected total</span>
+      <strong>${money(p.totalReceived)}</strong>
+    </div>
+  `;
+
+  document.getElementById('productModal').classList.add('open');
+}
+
+function closeProductModal(){
+  document.getElementById('productModal').classList.remove('open');
+}
+
+
+// DAILY REWARDS DEMO
+
+const rewardBatches=[
+  [
+    {icon:'🎁',name:'Wildlife Welcome Challenge',amount:500,description:'A sample daily reward.'},
+    {icon:'🌿',name:'Nature Explorer',amount:1000,description:'A sample daily reward.'},
+    {icon:'🦁',name:'Lion Special',amount:1500,description:'A sample daily reward.'}
+  ],
+  [
+    {icon:'🐘',name:'Elephant Challenge',amount:700,description:'A sample daily reward.'},
+    {icon:'⭐',name:'Wildlife Star',amount:1200,description:'A sample daily reward.'},
+    {icon:'🏆',name:'Daily Champion',amount:2000,description:'A sample daily reward.'}
+  ]
+];
+
+const ROTATION=24*60*60*1000;
+const START_KEY='scj_reward_start';
+
+function getRewardCycle(){
+  let start=Number(localStorage.getItem(START_KEY));
+
+  if(!start || !Number.isFinite(start)){
+    start=Date.now();
+    localStorage.setItem(START_KEY,String(start));
+  }
+
+  const cycle=Math.floor((Date.now()-start)/ROTATION);
+  const remaining=ROTATION-((Date.now()-start)%ROTATION);
+
+  return {
+    batch:rewardBatches[cycle%rewardBatches.length],
+    remaining
+  };
+}
+
+function renderDailyRewards(){
+  const container=document.getElementById('dailyRewards');
+  if(!container)return;
+
+  const cycle=getRewardCycle();
+
+  container.innerHTML=cycle.batch.map(reward=>`
+    <div class="reward-card">
+      <div class="reward-top">
+        <div class="reward-icon">${reward.icon}</div>
+        <span class="reward-tag">DAILY DEMO</span>
+      </div>
+      <h3>${reward.name}</h3>
+      <div class="reward-amount">${money(reward.amount)}</div>
+      <p class="reward-description">${reward.description}</p>
+      <button type="button" class="demo-reward-button">
+        SERVER VERIFICATION REQUIRED
+      </button>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('.demo-reward-button').forEach(button=>{
+    button.addEventListener('click',()=>{
+      showNotice(
+        'Reward not active',
+        'This is a demonstration reward. Secure server-side reward verification and wallet crediting are not connected yet.'
+      );
+    });
+  });
+
+  document.getElementById('availableRewards').textContent=
+    cycle.batch.length;
+
+  document.getElementById('collectedRewards').textContent='0 UGX';
+}
+  
+
+function updateRewardTimer(){
+  const cycle=getRewardCycle();
+  const totalSeconds=Math.floor(cycle.remaining/1000);
+
+  const hours=String(Math.floor(totalSeconds/3600)).padStart(2,'0');
+  const minutes=String(Math.floor((totalSeconds%3600)/60)).padStart(2,'0');
+  const seconds=String(totalSeconds%60).padStart(2,'0');
+
+  const timer=document.getElementById('rewardTimer');
+  if(timer)timer.textContent=`${hours}:${minutes}:${seconds}`;
+
+  if(totalSeconds===0){
+    renderDailyRewards();
+  }
+        }
   function renderReferral(){
   const code=currentProfile?.referral_code || '';
   const url=location.origin+location.pathname+'?ref='+encodeURIComponent(code);
@@ -743,4 +947,6 @@ startSCJ().catch(error=>{
   showLogin();
   loginMessage.textContent='SCJ connection error: '+error.message;
 });
-  
+  </script>
+</body>
+</html>
