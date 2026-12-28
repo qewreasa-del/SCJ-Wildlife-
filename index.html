@@ -488,18 +488,26 @@ async function registerMember(e){
       }
     );
 
-    if(error) throw error;
-    if(!data || !data.success) {
-      throw new Error(data?.error || data?.message || 'Registration failed.');
-    }
+if(error) {
+  console.error('SCJ registration error:', error);
+  registerMessage.textContent =
+    'CONNECTION ERROR: ' + (error.message || JSON.stringify(error));
+  return;
+}
+
+if(!data || !data.success) {
+  throw new Error(data?.error || data?.message || 'Registration failed.');
+}
 
     registerForm.reset();
     showLogin();
     loginIdentity.value=username;
     loginMessage.textContent='Account created successfully. Please log in.';
 
-  }catch(error){
-    registerMessage.textContent=error.message || 'Registration failed.';
+    } catch(error) {
+    console.error('SCJ registration failed:', error);
+    registerMessage.textContent =
+      'REGISTRATION ERROR: ' + (error.message || String(error));
   }
 }
 
