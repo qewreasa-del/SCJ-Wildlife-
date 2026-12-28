@@ -504,52 +504,55 @@ async function registerMember(e){
 }
 
 registerForm.addEventListener('submit',registerMember);
-  async function loginMember(e){
+  
+async function loginMember(e){
   e.preventDefault();
 
-  const identity=loginIdentity.value.trim();
-  const password=loginPassword.value;
+  const identity = loginIdentity.value.trim();
+  const password = loginPassword.value;
 
-  loginMessage.textContent='Signing in...';
+  loginMessage.textContent = 'Signing in...';
 
-  try{
-    const {data,error}=await supabase.functions.invoke(
+  try {
+    const {data, error} = await supabase.functions.invoke(
       'quick-handler',
       {
-      body:{
-  action:'login',
-  identifier:identity,
-  password
-  }
+        body: {
+          action: 'login',
+          identifier: identity,
+          password: password
+        }
       }
     );
 
     if(error) throw error;
 
     if(!data || !data.success || !data.session){
-      throw new Error(data?.error || data?.message || 'Login failed.');
+      throw new Error(
+        data?.error || data?.message || 'Login failed.'
+      );
     }
 
-    const {error:sessionError}=await supabase.auth.setSession({
-      access_token:data.session.access_token,
-      refresh_token:data.session.refresh_token
+    const {error: sessionError} = await supabase.auth.setSession({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token
     });
 
     if(sessionError) throw sessionError;
 
-    loginForm.reset();
     await openDashboard();
 
-  }catch(error){
-    loginMessage.textContent=error.message || 'Login failed.';
+    loginForm.reset();
+
+  } catch(error) {
+    console.error('SCJ login error:', error);
+    loginMessage.textContent =
+      error.message || 'Login failed. Please try again.';
   }
 }
 
-loginForm.addEventListener('submit',loginMember);
-  loginForm.addEventListener('submit', function(e) {
-  e.preventDefault();
-  loginMessage.textContent = 'LOGIN BUTTON IS WORKING';
-});
+loginForm.addEventListener('submit', loginMember);
+
 
 
 async function openDashboard(){
