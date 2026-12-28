@@ -170,34 +170,83 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   }
 </style>
 </head>
-  <body>
+<body>
+
 <div class="auth-screen" id="authScreen">
  <div class="auth-wrap">
-  <header class="auth-header"><div class="logo">🦁</div><div><h1>SCJ</h1><p>WILD ANIMAL COLLECTION</p></div></header>
-  <div class="auth-banner"><div class="auth-animal">🦁 🐘 🐆</div><h2>SCJ WILDLIFE</h2><p>DISCOVER THE BEAUTY OF WILD ANIMALS</p></div>
+
   <form class="auth-card hidden" id="registerForm">
-    <div class="auth-form-image">
-  <span>🦁 WELCOME TO SCJ WILDLIFE</span>
-    </div>
-   <h2>CREATE ACCOUNT</h2><p class="auth-subtitle">Join the SCJ Wildlife Collection</p>
-   <div class="auth-field"><label for="regPhone">Phone Number</label><input id="regPhone" type="tel" placeholder="Enter phone number" required></div>
-   <div class="auth-field"><label for="regUsername">Username</label><input id="regUsername" type="text" placeholder="Create username" minlength="3" required></div>
-   <div class="auth-field"><label for="regPassword">Password</label><input id="regPassword" type="password" placeholder="Create password" minlength="6" required></div>
-   <div class="auth-field"><label for="regConfirm">Confirm Password</label><input id="regConfirm" type="password" placeholder="Confirm password" minlength="6" required></div>
-   <button class="auth-submit" type="submit">CREATE ACCOUNT</button><p class="auth-message" id="registerMessage"></p>
-   <div class="auth-switch">Already have an account? <button type="button" onclick="showLogin()">LOGIN</button></div>
+
+   <div class="auth-form-image">
+    <span>🦁 WELCOME TO SCJ WILDLIFE</span>
+   </div>
+
+   <h2>CREATE ACCOUNT</h2>
+   <p class="auth-subtitle">Join the SCJ Wildlife Collection</p>
+
+   <div class="auth-field">
+    <label for="regPhone">Phone Number</label>
+    <input id="regPhone" type="tel" placeholder="Enter phone number" required>
+   </div>
+
+   <div class="auth-field">
+    <label for="regUsername">Username</label>
+    <input id="regUsername" type="text" placeholder="Create username" minlength="3" required>
+   </div>
+
+   <div class="auth-field">
+    <label for="regPassword">Password</label>
+    <input id="regPassword" type="password" placeholder="Create password" minlength="6" required>
+   </div>
+
+   <div class="auth-field">
+    <label for="regConfirm">Confirm Password</label>
+    <input id="regConfirm" type="password" placeholder="Confirm password" minlength="6" required>
+   </div>
+
+   <button class="auth-submit" type="submit">CREATE ACCOUNT</button>
+   <p class="auth-message" id="registerMessage"></p>
+
+   <div class="auth-switch">
+    Already have an account?
+    <button type="button" onclick="showLogin()">LOGIN</button>
+   </div>
   </form>
+
+
   <form class="auth-card" id="loginForm">
-    <div class="auth-form-image">
-  <span>🐘 WELCOME BACK TO SCJ</span>
-    </div>
-   <h2>MEMBER LOGIN</h2><p class="auth-subtitle">Login to your SCJ account</p>
-   <div class="auth-field"><label for="loginIdentity">Username or Phone Number</label><input id="loginIdentity" type="text" placeholder="Enter username or phone number" required></div>
-   <div class="auth-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" required></div>
-   <button class="auth-submit" type="submit">LOGIN</button><p class="auth-message" id="loginMessage"></p>
-   <div class="auth-switch"><button class="text-button" type="button" onclick="forgotPassword()">Forgot Password?</button></div>
-   <div class="auth-switch">Don't have an account? <button type="button" onclick="showRegister()">CREATE ACCOUNT</button></div>
+
+   <div class="auth-form-image">
+    <span>🐘 WELCOME BACK TO SCJ</span>
+   </div>
+
+   <h2>MEMBER LOGIN</h2>
+   <p class="auth-subtitle">Login to your SCJ account</p>
+
+   <div class="auth-field">
+    <label for="loginIdentity">Username or Phone Number</label>
+    <input id="loginIdentity" type="text" placeholder="Enter username or phone number" required>
+   </div>
+
+   <div class="auth-field">
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" placeholder="Enter password" required>
+   </div>
+
+   <button class="auth-submit" type="submit">LOGIN</button>
+   <p class="auth-message" id="loginMessage"></p>
+
+   <div class="auth-switch">
+    <button class="text-button" type="button" onclick="forgotPassword()">Forgot Password?</button>
+   </div>
+
+   <div class="auth-switch">
+    Don't have an account?
+    <button type="button" onclick="showRegister()">CREATE ACCOUNT</button>
+   </div>
+
   </form>
+
  </div>
 </div>
 
