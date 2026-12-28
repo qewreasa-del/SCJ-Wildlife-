@@ -355,19 +355,29 @@ let currentProfile = null;
 const money = n =>
   Number(n || 0).toLocaleString('en-US') + ' UGX';
 
+
 function showLogin(){
-  registerForm.classList.add('hidden');
-  loginForm.classList.remove('hidden');
-  registerMessage.textContent='';
-  loginMessage.textContent='';
+  const register = document.getElementById('registerForm');
+  const login = document.getElementById('loginForm');
+
+  register.classList.add('hidden');
+  login.classList.remove('hidden');
+
+  document.getElementById('registerMessage').textContent = '';
+  document.getElementById('loginMessage').textContent = '';
 }
 
 function showRegister(){
-  loginForm.classList.add('hidden');
-  registerForm.classList.remove('hidden');
-  registerMessage.textContent='';
-  loginMessage.textContent='';
+  const register = document.getElementById('registerForm');
+  const login = document.getElementById('loginForm');
+
+  login.classList.add('hidden');
+  register.classList.remove('hidden');
+
+  document.getElementById('registerMessage').textContent = '';
+  document.getElementById('loginMessage').textContent = '';
 }
+
 
 function normalizePhone(phone){
   let p = phone.replace(/\s+/g,'');
