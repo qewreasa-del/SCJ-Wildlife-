@@ -412,7 +412,7 @@ async function registerMember(e){
 
     if(error) throw error;
     if(!data || !data.success) {
-      throw new Error(data?.message || 'Registration failed.');
+      throw new Error(data?.error || data?.message || 'Registration failed.');
     }
 
     registerForm.reset();
@@ -438,18 +438,18 @@ registerForm.addEventListener('submit',registerMember);
     const {data,error}=await supabase.functions.invoke(
       'quick-handler',
       {
-        body:{
-          action:'login',
-          identity,
-          password
-        }
+      body:{
+  action:'login',
+  identifier:identity,
+  password
+  }
       }
     );
 
     if(error) throw error;
 
     if(!data || !data.success || !data.session){
-      throw new Error(data?.message || 'Login failed.');
+      throw new Error(data?.error || data?.message || 'Login failed.');
     }
 
     const {error:sessionError}=await supabase.auth.setSession({
