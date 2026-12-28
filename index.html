@@ -1042,6 +1042,7 @@ function initialize(){
 }
 
 async function startSCJ(){
+  alert('SCJ JAVASCRIPT IS RUNNING');
   initialize();
 
   const {data:{session},error}=await supabase.auth.getSession();
