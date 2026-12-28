@@ -546,6 +546,10 @@ registerForm.addEventListener('submit',registerMember);
 }
 
 loginForm.addEventListener('submit',loginMember);
+  loginForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  loginMessage.textContent = 'LOGIN BUTTON IS WORKING';
+});
 
 
 async function openDashboard(){
