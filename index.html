@@ -331,111 +331,416 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const
-  ACCOUNT_KEY='scjDemoAccount',SESSION_KEY='scjDemoSession';
-const products=[
-{name:'L1 - LION',series:'L-Series',animal:'🦁',label:'KING OF THE JUNGLE',price:12000,points:120,daily:1500,days:7,duration:'1 Week',earningsTotal:10500,totalReceived:22500,photo:'photo-1516426122078-c23e76319801'},
-{name:'L2 - ELEPHANT',series:'A-Series',animal:'🐘',label:'AFRICAN GIANT',price:30000,points:300,daily:3000,days:21,duration:'3 Weeks',earningsTotal:63000,totalReceived:93000,photo:'photo-1557050543-4d5f4e07ef46'},
-{name:'L3 - LEOPARD',series:'K-Series',animal:'🐆',label:'SPOTTED HUNTER',price:50000,points:500,daily:5000,days:30,duration:'1 Month',earningsTotal:150000,totalReceived:200000,photo:'photo-1549366021-9f761d450615'},
-{name:'L4 - GIRAFFE',series:'A-Series',animal:'🦒',label:'TALL GIANT',price:100000,points:1000,daily:8000,days:60,duration:'2 Months',earningsTotal:480000,totalReceived:580000,photo:'photo-1547721064-da6cfb341d50'},
-{name:'L5 - ZEBRA',series:'L-Series',animal:'🦓',label:'AFRICAN STRIPES',price:200000,points:2000,daily:13000,days:90,duration:'3 Months',earningsTotal:1170000,totalReceived:1370000,photo:'photo-1501706362039-c6e80948b9b5'},
-{name:'L6 - RHINO',series:'K-Series',animal:'🦏',label:'WILD ARMOUR',price:300000,points:3000,daily:19000,days:120,duration:'4 Months',earningsTotal:2280000,totalReceived:2580000,photo:'photo-1575550959106-5a7defe28b56'},
-{name:'L7 - BUFFALO',series:'A-Series',animal:'🐃',label:'AFRICAN BUFFALO',price:500000,points:5000,daily:30000,days:150,duration:'5 Months',earningsTotal:4500000,totalReceived:5000000,photo:'photo-1511497584788-876760111969'},
-{name:'L8 - CHEETAH',series:'K-Series',animal:'🐆',label:'SPEED CHAMPION',price:1000000,points:10000,daily:49000,days:180,duration:'6 Months',earningsTotal:8820000,totalReceived:9820000,photo:'photo-1557008075-7f2c5efa4cfd'}
+const SUPABASE_URL = 'https://ugxzgvcreeeikhknxzzu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_loyjm2bHotKZ5wnrvDN5bA_RLlnSDkW';
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const products = [
+  {code:'L1',name:'L1 - LION',animal:'🦁',series:'L-Series'},
+  {code:'L2',name:'L2 - ELEPHANT',animal:'🐘',series:'A-Series'},
+  {code:'L3',name:'L3 - LEOPARD',animal:'🐆',series:'K-Series'},
+  {code:'L4',name:'L4 - GIRAFFE',animal:'🦒',series:'A-Series'},
+  {code:'L5',name:'L5 - ZEBRA',animal:'🦓',series:'L-Series'},
+  {code:'L6',name:'L6 - RHINO',animal:'🦏',series:'K-Series'},
+  {code:'L7',name:'L7 - BUFFALO',animal:'🐃',series:'A-Series'},
+  {code:'L8',name:'L8 - CHEETAH',animal:'🐆',series:'K-Series'}
 ];
-const money=n=>Number(n).toLocaleString('en-US')+' UGX';
-function showLogin(){registerForm.classList.add('hidden');loginForm.classList.remove('hidden');registerMessage.textContent='';loginMessage.textContent=''}
-function showRegister(){loginForm.classList.add('hidden');registerForm.classList.remove('hidden');registerMessage.textContent='';loginMessage.textContent=''}
-function readAccount(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'null')}catch(e){return null}}
-registerForm.addEventListener('submit',e=>{
- e.preventDefault();
- const phone=regPhone.value.trim(),username=regUsername.value.trim(),password=regPassword.value,confirm=regConfirm.value;
- if(password!==confirm){registerMessage.textContent='Passwords do not match.';return}
- const old=readAccount();
- if(old&&(old.username.toLowerCase()===username.toLowerCase()||old.phone===phone)){registerMessage.textContent='Username or phone already registered on this browser.';return}
- const account={phone,username,password,referrer:new URLSearchParams(location.search).get('ref')||''};
- try{localStorage.setItem(ACCOUNT_KEY,JSON.stringify(account))}catch(err){registerMessage.textContent='Could not save this demo account.';return}
- registerForm.reset();showLogin();loginIdentity.value=username;loginMessage.textContent='Demo account created. Please log in.';
-});
-loginForm.addEventListener('submit',e=>{
- e.preventDefault();const account=readAccount(),identity=loginIdentity.value.trim().toLowerCase(),password=loginPassword.value;
- if(!account){loginMessage.textContent='No demo account found. Please create an account first.';return}
- if((account.username.toLowerCase()===identity||account.phone.toLowerCase()===identity)&&account.password===password){
- sessionStorage.setItem(SESSION_KEY,'yes');sessionStorage.setItem('scjLoggedInUsername',account.username);sessionStorage.setItem('scjLoggedInPhone',account.phone);loginForm.reset();openDashboard();
- }else loginMessage.textContent='Incorrect username, phone number or password.';
-});
-function forgotPassword(){showNotice('Password recovery','Password recovery needs a secure server-side reset service.')}
-function openDashboard(){
- authScreen.classList.add('hidden');dashboard.classList.add('logged-in');
- const username=sessionStorage.getItem('scjLoggedInUsername')||'Member',phone=sessionStorage.getItem('scjLoggedInPhone')||'Not available';
- accountUsername.textContent='Username: '+username;accountPhone.textContent='Phone: '+phone;accountReferral.textContent='Referral code: '+username;
- renderReferral();showPage('Home');
+
+let currentProfile = null;
+
+const money = n =>
+  Number(n || 0).toLocaleString('en-US') + ' UGX';
+
+function showLogin(){
+  registerForm.classList.add('hidden');
+  loginForm.classList.remove('hidden');
+  registerMessage.textContent='';
+  loginMessage.textContent='';
 }
-function logout(){sessionStorage.clear();dashboard.classList.remove('logged-in');authScreen.classList.remove('hidden');showLogin();window.scrollTo(0,0)}
-function showPage(name,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- const target=document.getElementById(name);if(!target)return;target.classList.add('active');
- document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
- if(button)button.classList.add('active');else document.querySelectorAll('.nav-item').forEach(n=>{if((n.getAttribute('onclick')||'').includes("showPage('"+name+"'"))n.classList.add('active')});
- window.scrollTo(0,0);
+
+function showRegister(){
+  loginForm.classList.add('hidden');
+  registerForm.classList.remove('hidden');
+  registerMessage.textContent='';
+  loginMessage.textContent='';
 }
-function showNotice(title,message){noticeModal(title,message)}
-function noticeModal(title,message){const m=document.createElement('div');m.className='modal-backdrop open';m.innerHTML='<div class="product-modal" role="dialog" aria-modal="true"><div class="modal-top"><h2></h2><button class="close-modal" aria-label="Close">×</button></div><p class="modal-note"></p></div>';m.querySelector('h2').textContent=title;m.querySelector('.modal-note').textContent=message;m.querySelector('button').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m)}
-function takeWelcomeBonus(){showNotice('Welcome bonus','Your 5,000 UGX and 50 PTS welcome bonus will be credited after the secure SCJ server is connected.')}
-function renderCard(p){
- const card=document.createElement('article');card.className='product-card';
- card.innerHTML=`<div class="card-main"><div class="animal-stage"><div class="animal-model">${p.animal}</div><div class="model-label">${p.label}</div></div><div class="details"><div class="product-heading"><h3>${p.name}</h3><span>${p.series}</span></div><div class="info-row"><span>PRICE</span><strong>${money(p.price)}</strong></div><div class="info-row"><span>⭐ POINTS</span><strong>${p.points.toLocaleString()} PTS</strong></div><div class="info-row"><span>DURATION</span><strong>${p.duration}</strong></div></div></div><div class="income-boxes"><div class="income-box"><h4>DAILY EARNINGS</h4><p>${money(p.daily)}</p></div><div class="income-box"><h4>CAPITAL RETURNED</h4><p>${money(p.price)}</p></div><div class="income-box"><h4>DAILY EARNINGS TOTAL</h4><p>${money(p.earningsTotal)}</p></div><div class="income-box total-box"><h4>TOTAL RECEIVED (CAPITAL + EARNINGS)</h4><p>${money(p.totalReceived)}</p></div></div><button class="buy-button" type="button">VIEW PRODUCT DETAILS →</button>`;
- card.querySelector('.buy-button').onclick=()=>openProductModal(p);return card;
+
+function normalizePhone(phone){
+  let p = phone.replace(/\s+/g,'');
+  if(p.startsWith('0')) p='+256'+p.substring(1);
+  if(p.startsWith('256')) p='+'+p;
+  return p;
 }
-function renderProducts(list,id){const el=document.getElementById(id);el.innerHTML='';list.forEach(p=>el.appendChild(renderCard(p)))}
-function filterProducts(series,button){document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));button.classList.add('active');renderProducts(series==='All'?products:products.filter(p=>p.series===series),'productList')}
-function openProductModal(p){
- modalTitle.textContent=p.name+' DETAILS';modalAnimal.textContent=p.animal;
- modalMetrics.innerHTML='';
- [['Package price',money(p.price)],['Points',p.points.toLocaleString()+' PTS'],['Daily earnings',money(p.daily)],['Duration',p.duration],['Capital returned',money(p.price)],['Total earnings',money(p.earningsTotal)],['Total received',money(p.totalReceived)]].forEach(([a,b])=>{const d=document.createElement('div');d.className='modal-metric';const s=document.createElement('span');s.textContent=a;const strong=document.createElement('strong');strong.textContent=b;d.append(s,strong);modalMetrics.appendChild(d)});
- productModal.classList.add('open');
+
+async function registerMember(e){
+  e.preventDefault();
+
+  const phone=normalizePhone(regPhone.value.trim());
+  const username=regUsername.value.trim().toLowerCase();
+  const password=regPassword.value;
+  const confirm=regConfirm.value;
+
+  if(password.length<8){
+    registerMessage.textContent='Password must contain at least 8 characters.';
+    return;
+  }
+
+  if(password!==confirm){
+    registerMessage.textContent='Passwords do not match.';
+    return;
+  }
+
+  registerMessage.textContent='Creating your SCJ account...';
+
+  try{
+    const {data,error}=await supabase.functions.invoke(
+      'quick-handler',
+      {
+        body:{
+          action:'register',
+          phone,
+          username,
+          password,
+          referral_code:new URLSearchParams(location.search).get('ref') || ''
+        }
+      }
+    );
+
+    if(error) throw error;
+    if(!data || !data.success) {
+      throw new Error(data?.message || 'Registration failed.');
+    }
+
+    registerForm.reset();
+    showLogin();
+    loginIdentity.value=username;
+    loginMessage.textContent='Account created successfully. Please log in.';
+
+  }catch(error){
+    registerMessage.textContent=error.message || 'Registration failed.';
+  }
 }
-function closeProductModal(){productModal.classList.remove('open')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProductModal()});
-function renderReferral(){
- const username=sessionStorage.getItem('scjLoggedInUsername')||'member';
- const code=username.replace(/[^a-z0-9_-]/gi,'').toUpperCase()||'MEMBER';
- const url=location.origin+location.pathname+'?ref='+encodeURIComponent(code);
- referralLink.textContent=url;referralCodeText.textContent='Referral code: '+code;
+
+registerForm.addEventListener('submit',registerMember);
+  async function loginMember(e){
+  e.preventDefault();
+
+  const identity=loginIdentity.value.trim();
+  const password=loginPassword.value;
+
+  loginMessage.textContent='Signing in...';
+
+  try{
+    const {data,error}=await supabase.functions.invoke(
+      'quick-handler',
+      {
+        body:{
+          action:'login',
+          identity,
+          password
+        }
+      }
+    );
+
+    if(error) throw error;
+
+    if(!data || !data.success || !data.session){
+      throw new Error(data?.message || 'Login failed.');
+    }
+
+    const {error:sessionError}=await supabase.auth.setSession({
+      access_token:data.session.access_token,
+      refresh_token:data.session.refresh_token
+    });
+
+    if(sessionError) throw sessionError;
+
+    loginForm.reset();
+    await openDashboard();
+
+  }catch(error){
+    loginMessage.textContent=error.message || 'Login failed.';
+  }
 }
+
+loginForm.addEventListener('submit',loginMember);
+
+
+async function openDashboard(){
+  const {data:{user},error:userError}=await supabase.auth.getUser();
+
+  if(userError || !user){
+    throw new Error('Could not verify your SCJ account. Please log in again.');
+  }
+
+  const {data:profile,error:profileError}=await supabase
+    .from('scj_profiles')
+    .select('id,username,phone,referral_code,referred_by,role')
+    .eq('id',user.id)
+    .single();
+
+  if(profileError) throw profileError;
+
+  currentProfile=profile;
+
+  const {data:wallet,error:walletError}=await supabase
+    .from('scj_wallets')
+    .select('balance,points')
+    .eq('user_id',user.id)
+    .single();
+
+  if(walletError) throw walletError;
+
+  authScreen.classList.add('hidden');
+  dashboard.classList.add('logged-in');
+
+  accountUsername.textContent='Username: '+profile.username;
+  accountPhone.textContent='Phone: '+(profile.phone || 'Not available');
+  accountReferral.textContent='Referral code: '+(profile.referral_code || '—');
+
+  updateWallet(wallet);
+  renderReferral();
+  await loadProducts();
+
+  showPage('Home');
+}
+
+
+function updateWallet(wallet){
+  const balance=money(wallet.balance);
+  const points=Number(wallet.points || 0).toLocaleString()+' PTS';
+
+  document.getElementById('balance').textContent=balance;
+  document.getElementById('walletBalance').textContent=balance;
+
+  document.getElementById('pointsBalance').textContent=points;
+  document.getElementById('walletPoints').textContent=points;
+}
+
+
+async function loadProducts(){
+  const {data,error}=await supabase
+    .from('scj_products')
+    .select('*')
+    .eq('is_active',true)
+    .order('price',{ascending:true});
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+    showNotice('Products','No active products were found.');
+    return;
+  }
+
+  const loaded=data.map(row=>({
+    code:row.product_code,
+    name:row.name,
+    series:row.series,
+    animal:products.find(p=>p.code===row.product_code)?.animal || '🐾',
+    label:row.description || 'WILDLIFE COLLECTION',
+    price:Number(row.price),
+    points:Number(row.points),
+    daily:Number(row.daily_income),
+    days:Number(row.duration_days),
+    duration:row.duration_days+' Days',
+    earningsTotal:Number(row.projected_earnings),
+    totalReceived:Number(row.projected_total)
+  }));
+
+  renderProducts(loaded,'productList');
+  renderProducts(loaded,'productList2');
+      }
+  function renderReferral(){
+  const code=currentProfile?.referral_code || '';
+  const url=location.origin+location.pathname+'?ref='+encodeURIComponent(code);
+
+  document.getElementById('referralLink').textContent=url;
+  document.getElementById('referralCodeText').textContent='Referral code: '+(code || '—');
+}
+
 async function copyReferral(){
- const value=referralLink.textContent;
- try{await navigator.clipboard.writeText(value);showNotice('Copied','Your referral link has been copied.')}catch(e){const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();try{document.execCommand('copy');showNotice('Copied','Your referral link has been copied.')}catch(err){showNotice('Copy link',value)}t.remove()}
+  const value=document.getElementById('referralLink').textContent;
+
+  try{
+    await navigator.clipboard.writeText(value);
+    showNotice('Copied','Your referral link has been copied.');
+  }catch(error){
+    showNotice('Referral link',value);
+  }
 }
+
 async function shareReferral(){
- const value=referralLink.textContent;
- if(navigator.share){try{await navigator.share({title:'Join SCJ Wildlife',text:'Join me on SCJ Wildlife.',url:value})}catch(e){}}
- else copyReferral();
+  const value=document.getElementById('referralLink').textContent;
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:'Join SCJ Wildlife',
+        text:'Join me on SCJ Wildlife.',
+        url:value
+      });
+    }catch(error){}
+  }else{
+    copyReferral();
+  }
 }
-const rewardBatches=[
-[{icon:'💰',tag:'CASH SURPRISE',name:'DAILY CASH REWARD',amount:'1,000 UGX',description:'A special daily cash reward for eligible SCJ members.'},{icon:'⭐',tag:'POINTS BONUS',name:'EXTRA POINTS',amount:'500 POINTS',description:'Receive additional points according to the reward rules.'},{icon:'🎟️',tag:'SPECIAL OFFER',name:'DISCOUNT VOUCHER',amount:'10% OFF',description:'A limited-time discount voucher.'},{icon:'🦁',tag:'WILDLIFE BONUS',name:'LION COLLECTION BONUS',amount:'1,000 POINTS',description:'A special wildlife collection reward.'}],
-[{icon:'💎',tag:'PREMIUM BONUS',name:'PREMIUM POINTS',amount:'2,000 POINTS',description:'A premium points reward for eligible members.'},{icon:'🏆',tag:'DAILY CHALLENGE',name:'CHAMPION REWARD',amount:'2,000 UGX',description:'Complete the published daily challenge.'},{icon:'🎫',tag:'VOUCHER',name:'SHOPPING VOUCHER',amount:'5% OFF',description:'Use the voucher according to its conditions.'},{icon:'🐘',tag:'ANIMAL BONUS',name:'ELEPHANT SPECIAL',amount:'1,500 POINTS',description:'A special animal collection points reward.'}],
-[{icon:'🌟',tag:'STAR REWARD',name:'STAR POINTS',amount:'1,000 POINTS',description:'Earn extra points through the daily reward offer.'},{icon:'💰',tag:'CASH BONUS',name:'CASH SPECIAL',amount:'3,000 UGX',description:'A special cash reward for qualifying members.'},{icon:'🐆',tag:'WILDCAT REWARD',name:'LEOPARD BONUS',amount:'2,000 POINTS',description:'A special wildlife-themed points offer.'},{icon:'🎁',tag:'GIFT REWARD',name:'GIFT OF THE DAY',amount:'SPECIAL GIFT',description:'A limited-time gift for eligible members.'}]
-];
-const ROTATION=24*60*60*1000,START_KEY='scjRewardStart',BATCH_KEY='scjRewardBatch';
-function getRewardCycle(){
- let start=Number(localStorage.getItem(START_KEY)),batch=Number(localStorage.getItem(BATCH_KEY)||0);
- if(!start||!Number.isFinite(start)){start=Date.now();batch=0;localStorage.setItem(START_KEY,String(start));localStorage.setItem(BATCH_KEY,'0')}
- const elapsed=Date.now()-start;if(elapsed>=ROTATION){const periods=Math.floor(elapsed/ROTATION);start+=periods*ROTATION;batch=(batch+periods)%rewardBatches.length;localStorage.setItem(START_KEY,String(start));localStorage.setItem(BATCH_KEY,String(batch))}
- return{start,batch:((batch%rewardBatches.length)+rewardBatches.length)%rewardBatches.length};
+
+function showPage(name,button){
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
+  });
+
+  const target=document.getElementById(name);
+  if(!target)return;
+
+  target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(nav=>{
+    nav.classList.remove('active');
+  });
+
+  if(button){
+    button.classList.add('active');
+  }else{
+    document.querySelectorAll('.nav-item').forEach(nav=>{
+      if((nav.getAttribute('onclick')||'').includes("showPage('"+name+"'")){
+        nav.classList.add('active');
+      }
+    });
+  }
+
+  window.scrollTo(0,0);
 }
-function renderDailyRewards(){const cycle=getRewardCycle(),list=document.getElementById('dailyRewards');list.innerHTML='';rewardBatches[cycle.batch].forEach(r=>{const card=document.createElement('div');card.className='reward-card';card.innerHTML=`<div class="reward-top"><div class="reward-icon">${r.icon}</div><span class="reward-tag">${r.tag}</span></div><h3>${r.name}</h3><div class="reward-amount">${r.amount}</div><p class="reward-description">${r.description}</p><button type="button">COLLECT REWARD</button>`;card.querySelector('button').onclick=()=>showNotice('Reward collection','Reward collection and crediting need server-side eligibility checks.');list.appendChild(card)});availableRewards.textContent=rewardBatches[cycle.batch].length}
-function updateRewardTimer(){const c=getRewardCycle(),remaining=Math.max(0,ROTATION-(Date.now()-c.start));const h=String(Math.floor(remaining/3600000)).padStart(2,'0'),m=String(Math.floor(remaining%3600000/60000)).padStart(2,'0'),s=String(Math.floor(remaining%60000/1000)).padStart(2,'0');rewardTimer.textContent=`${h}:${m}:${s}`;if(remaining<=1000)renderDailyRewards()}
+
+function logout(){
+  supabase.auth.signOut().then(()=>{
+    currentProfile=null;
+    dashboard.classList.remove('logged-in');
+    authScreen.classList.remove('hidden');
+    showLogin();
+    window.scrollTo(0,0);
+  }).catch(error=>{
+    showNotice('Logout error',error.message);
+  });
+}
+
+function showNotice(title,message){
+  const modal=document.createElement('div');
+  modal.className='modal-backdrop open';
+
+  modal.innerHTML=`
+    <div class="product-modal" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <h2></h2>
+        <button class="close-modal" aria-label="Close">×</button>
+      </div>
+      <p class="modal-note"></p>
+    </div>
+  `;
+
+  modal.querySelector('h2').textContent=title;
+  modal.querySelector('.modal-note').textContent=message;
+
+  modal.querySelector('button').onclick=()=>modal.remove();
+  modal.onclick=e=>{
+    if(e.target===modal)modal.remove();
+  };
+
+  document.body.appendChild(modal);
+}
+
+function forgotPassword(){
+  showNotice(
+    'Password recovery',
+    'Secure password recovery has not been connected yet. Please contact SCJ support.'
+  );
+}
+
+function takeWelcomeBonus(){
+  showNotice(
+    'Welcome bonus',
+    'The 5,000 UGX and 50 PTS welcome bonus will be credited after the secure server-side bonus function is connected.'
+  );
+}
+
+function filterProducts(series,button){
+  document.querySelectorAll('.categories button').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  const all=window.scjLoadedProducts || [];
+
+  renderProducts(
+    series==='All' ? all : all.filter(p=>p.series===series),
+    'productList'
+  );
+}
+
 function initialize(){
- renderProducts(products,'productList');renderProducts(products,'productList2');renderDailyRewards();updateRewardTimer();setInterval(updateRewardTimer,1000);
- let slide=0;const bg=document.getElementById('combinedBackground');
- const dots=document.getElementById('combinedDots');
- products.forEach((p,i)=>{const d=document.createElement('span');d.className='combined-dot'+(i===0?' active':'');dots.appendChild(d)});
- function setSlide(i){slide=i;const p=products[i];combinedAnimal.textContent=p.animal;combinedSeries.textContent=p.series.toUpperCase();combinedName.textContent=p.name;combinedPrice.textContent=money(p.price);combinedPoints.textContent=p.points.toLocaleString()+' PTS';combinedDaily.textContent=money(p.daily);combinedTotal.textContent='TOTAL RECEIVED: '+money(p.totalReceived);bg.style.backgroundImage=`linear-gradient(#10271955,#10271955),url('https://images.unsplash.com/${p.photo}?auto=format&fit=crop&w=1000&q=80')`;[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===i))}
- setSlide(0);setInterval(()=>setSlide((slide+1)%products.length),4500);
+  renderDailyRewards();
+  updateRewardTimer();
+
+  setInterval(updateRewardTimer,1000);
+
+  let slide=0;
+  const bg=document.getElementById('combinedBackground');
+  const dots=document.getElementById('combinedDots');
+
+  products.forEach((p,i)=>{
+    const dot=document.createElement('span');
+    dot.className='combined-dot'+(i===0?' active':'');
+    dots.appendChild(dot);
+  });
+
+  function setSlide(i){
+    slide=i;
+    const p=products[i];
+
+    combinedAnimal.textContent=p.animal;
+    combinedSeries.textContent=p.series.toUpperCase();
+    combinedName.textContent=p.name;
+
+    bg.style.backgroundImage=
+      `linear-gradient(#10271955,#10271955),url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=80')`;
+
+    [...dots.children].forEach((dot,n)=>{
+      dot.classList.toggle('active',n===i);
+    });
+  }
+
+  setSlide(0);
+
+  setInterval(()=>{
+    setSlide((slide+1)%products.length);
+  },4500);
 }
-initialize();
-if(sessionStorage.getItem(SESSION_KEY)==='yes')openDashboard();else{authScreen.classList.remove('hidden');showLogin()}
-</script>
-</body>
-</html>
+
+async function startSCJ(){
+  initialize();
+
+  const {data:{session},error}=await supabase.auth.getSession();
+
+  if(error)throw error;
+
+  if(session){
+    await openDashboard();
+  }else{
+    authScreen.classList.remove('hidden');
+    showLogin();
+  }
+}
+
+startSCJ().catch(error=>{
+  console.error('SCJ startup error:',error);
+  authScreen.classList.remove('hidden');
+  dashboard.classList.remove('logged-in');
+  showLogin();
+  loginMessage.textContent='SCJ connection error: '+error.message;
+});
+  
