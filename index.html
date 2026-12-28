@@ -511,7 +511,11 @@ if(!data || !data.success) {
   }
 }
 
-registerForm.addEventListener('submit',registerMember);
+registerForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  registerMessage.textContent = 'BUTTON WORKING — registration started.';
+  registerMember(e);
+});
   
 
 async function loginMember(e) {
