@@ -350,6 +350,24 @@ const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+  window.addEventListener('error', function(event) {
+  const box = document.getElementById('loginMessage');
+
+  if (box) {
+    box.textContent =
+      'JavaScript error: ' + event.message;
+  }
+});
+
+window.addEventListener('unhandledrejection', function(event) {
+  const box = document.getElementById('loginMessage');
+
+  if (box) {
+    box.textContent =
+      'Connection error: ' + event.reason;
+  }
+});
   // EXPLICIT HTML ELEMENT REFERENCES
 const registerForm = document.getElementById('registerForm');
 const loginForm = document.getElementById('loginForm');
