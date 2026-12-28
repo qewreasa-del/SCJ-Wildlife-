@@ -338,6 +338,46 @@ const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+  // EXPLICIT HTML ELEMENT REFERENCES
+const registerForm = document.getElementById('registerForm');
+const loginForm = document.getElementById('loginForm');
+
+const registerMessage = document.getElementById('registerMessage');
+const loginMessage = document.getElementById('loginMessage');
+
+const regPhone = document.getElementById('regPhone');
+const regUsername = document.getElementById('regUsername');
+const regPassword = document.getElementById('regPassword');
+const regConfirm = document.getElementById('regConfirm');
+
+const loginIdentity = document.getElementById('loginIdentity');
+const loginPassword = document.getElementById('loginPassword');
+
+const authScreen = document.getElementById('authScreen');
+const dashboard = document.getElementById('dashboard');
+
+const accountUsername = document.getElementById('accountUsername');
+const accountPhone = document.getElementById('accountPhone');
+const accountReferral = document.getElementById('accountReferral');
+
+const modalTitle = document.getElementById('modalTitle');
+const modalAnimal = document.getElementById('modalAnimal');
+const modalMetrics = document.getElementById('modalMetrics');
+const productModal = document.getElementById('productModal');
+
+const dailyRewards = document.getElementById('dailyRewards');
+const availableRewards = document.getElementById('availableRewards');
+const collectedRewards = document.getElementById('collectedRewards');
+const rewardTimer = document.getElementById('rewardTimer');
+
+const referralLink = document.getElementById('referralLink');
+const referralCodeText = document.getElementById('referralCodeText');
+
+const combinedBackground = document.getElementById('combinedBackground');
+const combinedDots = document.getElementById('combinedDots');
+const combinedAnimal = document.getElementById('combinedAnimal');
+const combinedSeries = document.getElementById('combinedSeries');
+const combinedName = document.getElementById('combinedName');
 
 const products = [
   {code:'L1',name:'L1 - LION',animal:'🦁',series:'L-Series'},
@@ -356,27 +396,25 @@ const money = n =>
   Number(n || 0).toLocaleString('en-US') + ' UGX';
 
 
-function showLogin(){
-  const register = document.getElementById('registerForm');
-  const login = document.getElementById('loginForm');
+window.showLogin = function(){
+  if(!registerForm || !loginForm) return;
 
-  register.classList.add('hidden');
-  login.classList.remove('hidden');
+  registerForm.classList.add('hidden');
+  loginForm.classList.remove('hidden');
 
-  document.getElementById('registerMessage').textContent = '';
-  document.getElementById('loginMessage').textContent = '';
-}
+  registerMessage.textContent = '';
+  loginMessage.textContent = '';
+};
 
-function showRegister(){
-  const register = document.getElementById('registerForm');
-  const login = document.getElementById('loginForm');
+window.showRegister = function(){
+  if(!registerForm || !loginForm) return;
 
-  login.classList.add('hidden');
-  register.classList.remove('hidden');
+  loginForm.classList.add('hidden');
+  registerForm.classList.remove('hidden');
 
-  document.getElementById('registerMessage').textContent = '';
-  document.getElementById('loginMessage').textContent = '';
-}
+  registerMessage.textContent = '';
+  loginMessage.textContent = '';
+};
 
 
 function normalizePhone(phone){
