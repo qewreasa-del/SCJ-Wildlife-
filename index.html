@@ -542,7 +542,7 @@ async function loginMember(e){
 
     await openDashboard();
 
-    loginForm.reset();
+    // Keep the username and password visible if login fails
 
   } catch(error) {
     console.error('SCJ login error:', error);
