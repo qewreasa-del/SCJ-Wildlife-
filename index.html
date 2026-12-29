@@ -343,7 +343,11 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-alert('SCJ TEST — PAGE SCRIPT IS RUNNING');
+window.onerror = function(message, source, line, column) {
+  alert('JAVASCRIPT ERROR: ' + message + ' | LINE: ' + line);
+};
+
+alert('SCJ ERROR CHECK READY');
   </script>
 <script>
 const SUPABASE_URL = 'https://ugxzgvcreeeikhknxzzu.supabase.co';
