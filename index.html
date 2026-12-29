@@ -529,10 +529,18 @@ async function registerMember(e){
     );
 
     if(error) {
-      console.error('SCJ registration error:', error);
-      registerMessage.textContent =
-        'CONNECTION ERROR: ' + (error.message || JSON.stringify(error));
-      return;
+  console.error('SCJ registration error:', error);
+
+  let details = error.message || 'Unknown connection error';
+
+  if(error.context instanceof Response) {
+    details += ' | SERVER: ' + await error.context.clone().text();
+  } else if(error.context) {
+    details += ' | DETAILS: ' + String(error.context);
+  }
+
+  registerMessage.textContent = 'SCJ ERROR: ' + details;
+  return;
     }
 
     if(!data || !data.success) {
@@ -585,13 +593,26 @@ async function loginMember(e) {
       }
     );
 
-    if (error) throw error;
+    if (error) {
+  console.error('SCJ login error:', error);
 
-    if (!data || !data.success || !data.session) {
-      throw new Error(
-        data?.error || data?.message || 'Login failed. Check your details.'
-      );
-    }
+  let details = error.message || 'Unknown connection error';
+
+  if (error.context instanceof Response) {
+    details += ' | SERVER: ' + await error.context.clone().text();
+  } else if (error.context) {
+    details += ' | DETAILS: ' + String(error.context);
+  }
+
+  loginMessage.textContent = 'SCJ LOGIN ERROR: ' + details;
+  return;
+}
+
+if (!data || !data.success || !data.session) {
+  throw new Error(
+    data?.error || data?.message || 'Login failed. Check your details.'
+  );
+}
 
     const { error: sessionError } = await scjClient.auth.setSession({
       access_token: data.session.access_token,
