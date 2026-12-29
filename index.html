@@ -528,7 +528,7 @@ async function registerMember(e) {
 
   try {
     const { data, error } = await scjClient.functions.invoke(
-      'duv-auth',
+      'quick-handler-',
       {
         body: {
           action: 'register',
@@ -583,7 +583,7 @@ async function loginMember(e) {
 
   try {
     const { data, error } = await scjClient.functions.invoke(
-      'duv-auth',
+      'quick-handler-',
       {
         body: {
           action: 'login',
