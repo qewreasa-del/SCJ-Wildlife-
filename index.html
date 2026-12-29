@@ -494,90 +494,76 @@ function normalizePhone(phone){
   return p;
 }
 
-async function registerMember(e){
+
+async function getSCJError(error) {
+  let details = error?.message || 'Unknown error';
+
+  if (error?.context instanceof Response) {
+    details += ' | SERVER: ' + await error.context.clone().text();
+  }
+
+  return details;
+}
+
+// REGISTER ACCOUNT
+async function registerMember(e) {
   e.preventDefault();
 
-  const phone=normalizePhone(regPhone.value.trim());
-  const username=regUsername.value.trim().toLowerCase();
-  const password=regPassword.value;
-  const confirm=regConfirm.value;
+  const phone = normalizePhone(regPhone.value.trim());
+  const username = regUsername.value.trim().toLowerCase();
+  const password = regPassword.value;
+  const confirm = regConfirm.value;
 
-  if(password.length<8){
-    registerMessage.textContent='Password must contain at least 8 characters.';
+  if (password.length < 8) {
+    registerMessage.textContent = 'Password must contain at least 8 characters.';
     return;
   }
 
-  if(password!==confirm){
-    registerMessage.textContent='Passwords do not match.';
+  if (password !== confirm) {
+    registerMessage.textContent = 'Passwords do not match.';
     return;
   }
 
-  registerMessage.textContent='Creating your SCJ account...';
+  registerMessage.textContent = 'Creating your SCJ account...';
 
   try {
-  const { data, error } = await scjClient.functions.invoke(
-    'duv-auth',
-    {
-      body: {
-        action: 'register',
-        phone,
-        username,
-        password,
-        referral_code: new URLSearchParams(location.search).get('ref') || ''
+    const { data, error } = await scjClient.functions.invoke(
+      'duv-auth',
+      {
+        body: {
+          action: 'register',
+          phone,
+          username,
+          password,
+          referral_code: new URLSearchParams(location.search).get('ref') || ''
+        }
       }
-    }
-  );
+    );
 
-  if (error) throw error;
-
-  if (!data || !data.success) {
-    throw new Error(data?.error || 'Registration failed.');
-  }
-
-  showNotice('Success', 'Your SCJ account has been created.');
-
-} catch (error) {
-  console.error('SCJ registration error:', error);
-  showNotice('Registration error', error.message);
-  }
-
-    if(error) {
-  console.error('SCJ registration error:', error);
-
-  let details = error.message || 'Unknown connection error';
-
-  if(error.context instanceof Response) {
-    details += ' | SERVER: ' + await error.context.clone().text();
-  } else if(error.context) {
-    details += ' | DETAILS: ' + String(error.context);
-  }
-
-  registerMessage.textContent = 'SCJ ERROR: ' + details;
-  return;
+    if (error) {
+      throw new Error(await getSCJError(error));
     }
 
-    if(!data || !data.success) {
-      throw new Error(data?.error || data?.message || 'Registration failed.');
+    if (!data || !data.success) {
+      throw new Error(data?.error || 'Registration failed.');
     }
 
     registerForm.reset();
     showLogin();
-    loginIdentity.value=username;
-    loginMessage.textContent='Account created successfully. Please log in.';
+    loginIdentity.value = username;
+    loginMessage.textContent = 'Account created successfully. Please log in.';
 
-  } catch(error) {
-    console.error('SCJ registration failed:', error);
+  } catch (error) {
+    console.error('SCJ registration error:', error);
     registerMessage.textContent =
       'REGISTRATION ERROR: ' + (error.message || String(error));
   }
 }
 
-registerForm.addEventListener('submit', function(e) {
-  e.preventDefault();
-  registerMessage.textContent = 'Registration started...';
-  registerMember(e);
-});
+registerForm.addEventListener('submit', registerMember);
 
+
+// LOGIN ACCOUNT
 async function loginMember(e) {
   e.preventDefault();
 
@@ -585,84 +571,52 @@ async function loginMember(e) {
   const password = loginPassword.value;
 
   if (!identity || !password) {
-    loginMessage.textContent = 'Enter your username and password.';
+    loginMessage.textContent = 'Enter your username or phone number and password.';
     return;
   }
 
   const loginButton = loginForm.querySelector('button[type="submit"]');
+
   loginButton.disabled = true;
   loginButton.textContent = 'SIGNING IN...';
   loginMessage.textContent = 'Connecting to SCJ...';
 
   try {
-  const { data, error } = await scjClient.functions.invoke(
-    'duv-auth',
-    {
-      body: {
-        action: 'login',
-        identifier: identity,
-        password: password
+    const { data, error } = await scjClient.functions.invoke(
+      'duv-auth',
+      {
+        body: {
+          action: 'login',
+          identifier: identity,
+          password: password
+        }
       }
-    }
-  );
-
-  if (error) throw error;
-
-  if (!data || !data.success || !data.access_token || !data.refresh_token) {
-    throw new Error(data?.error || 'Login failed. Check your details.');
-  }
-
-  const { error: sessionError } = await scjClient.auth.setSession({
-    access_token: data.access_token,
-    refresh_token: data.refresh_token
-  });
-
-  if (sessionError) throw sessionError;
-
-  await openDashboard();
-
-} catch (error) {
-  console.error('SCJ login error:', error);
-  showNotice('Login error', error.message);
-  }
+    );
 
     if (error) {
-  console.error('SCJ login error:', error);
+      throw new Error(await getSCJError(error));
+    }
 
-  let details = error.message || 'Unknown connection error';
-
-  if (error.context instanceof Response) {
-    details += ' | SERVER: ' + await error.context.clone().text();
-  } else if (error.context) {
-    details += ' | DETAILS: ' + String(error.context);
-  }
-
-  loginMessage.textContent = 'SCJ LOGIN ERROR: ' + details;
-  return;
-}
-
-if (!data || !data.success || !data.session) {
-  throw new Error(
-    data?.error || data?.message || 'Login failed. Check your details.'
-  );
-}
+    if (!data || !data.success || !data.access_token || !data.refresh_token) {
+      throw new Error(data?.error || 'Login failed. Check your details.');
+    }
 
     const { error: sessionError } = await scjClient.auth.setSession({
-      access_token: data.session.access_token,
-      refresh_token: data.session.refresh_token
+      access_token: data.access_token,
+      refresh_token: data.refresh_token
     });
 
     if (sessionError) throw sessionError;
 
     loginMessage.textContent = 'Login successful. Loading your account...';
+
     await openDashboard();
 
   } catch (error) {
     console.error('SCJ login error:', error);
-    loginIdentity.value = identity;
-    loginPassword.value = password;
+
     loginMessage.textContent =
-      'LOGIN ERROR: ' + (error.message || 'Please try again.');
+      'LOGIN ERROR: ' + (error.message || String(error));
 
   } finally {
     loginButton.disabled = false;
@@ -671,6 +625,7 @@ if (!data || !data.success || !data.session) {
 }
 
 loginForm.addEventListener('submit', loginMember);
+
 
 async function openDashboard(){
   const {data:{user},error:userError}=await scjClient.auth.getUser();
