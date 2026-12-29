@@ -514,19 +514,32 @@ async function registerMember(e){
 
   registerMessage.textContent='Creating your SCJ account...';
 
-  try{
-    const {data,error}=await scjClient.functions.invoke(
-      'quick-handler-',
-      {
-        body:{
-          action:'register',
-          phone,
-          username,
-          password,
-          referral_code:new URLSearchParams(location.search).get('ref') || ''
-        }
+  try {
+  const { data, error } = await scjClient.functions.invoke(
+    'duv-auth',
+    {
+      body: {
+        action: 'register',
+        phone,
+        username,
+        password,
+        referral_code: new URLSearchParams(location.search).get('ref') || ''
       }
-    );
+    }
+  );
+
+  if (error) throw error;
+
+  if (!data || !data.success) {
+    throw new Error(data?.error || 'Registration failed.');
+  }
+
+  showNotice('Success', 'Your SCJ account has been created.');
+
+} catch (error) {
+  console.error('SCJ registration error:', error);
+  showNotice('Registration error', error.message);
+  }
 
     if(error) {
   console.error('SCJ registration error:', error);
@@ -582,16 +595,36 @@ async function loginMember(e) {
   loginMessage.textContent = 'Connecting to SCJ...';
 
   try {
-    const { data, error } = await scjClient.functions.invoke(
-      'quick-handler-',
-      {
-        body: {
-          action: 'login',
-          identifier: identity,
-          password: password
-        }
+  const { data, error } = await scjClient.functions.invoke(
+    'duv-auth',
+    {
+      body: {
+        action: 'login',
+        identifier: identity,
+        password: password
       }
-    );
+    }
+  );
+
+  if (error) throw error;
+
+  if (!data || !data.success || !data.access_token || !data.refresh_token) {
+    throw new Error(data?.error || 'Login failed. Check your details.');
+  }
+
+  const { error: sessionError } = await scjClient.auth.setSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token
+  });
+
+  if (sessionError) throw sessionError;
+
+  await openDashboard();
+
+} catch (error) {
+  console.error('SCJ login error:', error);
+  showNotice('Login error', error.message);
+  }
 
     if (error) {
   console.error('SCJ login error:', error);
