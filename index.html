@@ -675,6 +675,7 @@ function updateWallet(wallet){
   document.getElementById('walletPoints').textContent=points;
 }
 
+
 async function loadProducts(){
   const {data,error}=await scjClient
     .from('scj_products')
@@ -682,32 +683,51 @@ async function loadProducts(){
     .eq('is_active',true)
     .order('price',{ascending:true});
 
-  if(error) throw error;
+  if(error) {
+    console.error('SCJ product loading error:',error);
+    showNotice('Product error',error.message);
+    throw error;
+  }
 
   if(!data || data.length===0){
+    renderProducts([],'productList');
+    renderProducts([],'productList2');
     showNotice('Products','No active products were found.');
     return;
   }
 
-  const loaded=data.map(row=>({
-    code:row.product_code,
-    name:row.name,
-    series:row.series,
-    animal:products.find(p=>p.code===row.product_code)?.animal || '🐾',
-    label:row.description || 'WILDLIFE COLLECTION',
-    price:Number(row.price),
-    points:Number(row.points),
-    daily:Number(row.daily_income),
-    days:Number(row.duration_days),
-    duration:row.duration_days+' Days',
-    earningsTotal:Number(row.projected_earnings),
-    totalReceived:Number(row.projected_total)
-  }));
+  const loaded=data.map(row=>{
+    const original=products.find(
+      p=>p.code===row.product_code
+    ) || {};
+
+    const daily=Number(row.daily_income || 0);
+    const days=Number(row.duration_days || 45);
+
+    return {
+      code:row.product_code,
+      name:row.product_code+' - '+(row.product_name || row.name || 'WILD ANIMAL'),
+      series:original.series || row.series || 'WILDLIFE',
+      animal:original.animal || '🐾',
+      label:row.description || 'SCJ WILDLIFE COLLECTION',
+      price:Number(row.price || 0),
+      points:Number(row.points || 0),
+      daily:daily,
+      days:days,
+      duration:days+' Days',
+      earningsTotal:Number(row.projected_earnings || daily*days),
+      totalReceived:Number(row.projected_total || daily*days)
+    };
+  });
 
   window.scjLoadedProducts=loaded;
+
   renderProducts(loaded,'productList');
   renderProducts(loaded,'productList2');
+
+  console.log('SCJ products loaded:',loaded.length);
 }
+
 
 // PRODUCT DISPLAY AND DETAILS
 function renderProducts(items,containerId){
