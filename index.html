@@ -432,12 +432,63 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
  <section id="Wallet" class="page">
   <div class="panel">
-   <h2>💳 MY WALLET</h2>
-   <p>Available balance: <strong id="walletBalance">0 UGX</strong></p>
-   <p>Available points: <strong id="walletPoints">0 PTS</strong></p>
-   <p style="font-size:11px;color:#806b3b">Wallet transactions are not connected in this front-end demo.</p>
-   <button onclick="showNotice('Add Funds','Connect the secure SCJ deposit service to enable deposits.')">ADD FUNDS</button>
-   <button onclick="showNotice('Withdraw','Connect the secure SCJ withdrawal service to enable withdrawals.')">WITHDRAW</button>
+    <h2>💳 MY WALLET</h2>
+
+    <p>Available balance:
+      <strong id="walletBalance">0 UGX</strong>
+    </p>
+
+    <p>Available points:
+      <strong id="walletPoints">0 PTS</strong>
+    </p>
+
+    <hr>
+
+    <h3>💰 ADD FUNDS</h3>
+
+    <input id="depositAmount" type="number"
+      min="1" placeholder="Enter amount (UGX)">
+
+    <input id="depositPhone" type="tel"
+      placeholder="Your payment phone number">
+
+    <input id="depositReference" type="text"
+      placeholder="Mobile money transaction reference">
+
+    <select id="depositMethod">
+      <option value="">Select payment method</option>
+      <option value="MTN Mobile Money">MTN Mobile Money</option>
+      <option value="Airtel Money">Airtel Money</option>
+    </select>
+
+    <button onclick="submitSCJDeposit()">
+      SUBMIT DEPOSIT REQUEST
+    </button>
+
+    <hr>
+
+    <h3>💸 WITHDRAW</h3>
+
+    <input id="withdrawAmount" type="number"
+      min="1" placeholder="Enter withdrawal amount">
+
+    <input id="withdrawAccountName" type="text"
+      placeholder="Account holder name">
+
+    <input id="withdrawPhone" type="tel"
+      placeholder="Payout phone number">
+
+    <select id="withdrawMethod">
+      <option value="">Select payment method</option>
+      <option value="MTN Mobile Money">MTN Mobile Money</option>
+      <option value="Airtel Money">Airtel Money</option>
+    </select>
+
+    <button onclick="submitSCJWithdrawal()">
+      SUBMIT WITHDRAWAL REQUEST
+    </button>
+
+    <div id="walletRequestMessage"></div>
   </div>
  </section>
 
