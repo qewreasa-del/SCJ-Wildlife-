@@ -147,6 +147,106 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 @media(max-width:370px){.brand h1{font-size:27px}.combined-slider{height:350px}.combined-product{height:205px}.combined-animal{font-size:72px}.combined-details h3{font-size:15px}.animal-stage{height:155px}.animal-model{font-size:68px}.nav-item{font-size:7px}.nav-item svg{width:18px;height:18px}}
 .auth-form-image{width:100%;height:175px;border-radius:15px;overflow:hidden;margin-bottom:16px;position:relative;border:2px solid #c49a3b;background:linear-gradient(180deg,transparent,#142e1680),url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat}
 .auth-form-image span{position:absolute;bottom:12px;left:12px;color:white;font-size:18px;font-weight:900;text-shadow:1px 2px 5px #000}
+ .admin-entry{
+  display:none!important;
+  width:100%;
+  margin-top:12px;
+  padding:13px;
+  border:2px solid #bd963d;
+  border-radius:13px;
+  background:linear-gradient(135deg,#365d2d,#a6d451);
+  color:white;
+  font-weight:900;
+}
+.admin-entry.visible{display:block!important}
+.admin-section{margin-top:12px}
+.admin-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-bottom:14px
+}
+.admin-stat{
+  padding:14px 8px;
+  text-align:center;
+  background:#fff5d9;
+  border:1px solid #cba447;
+  border-radius:13px
+}
+.admin-stat span{display:block;font-size:10px;color:#75633d}
+.admin-stat strong{
+  display:block;
+  margin-top:7px;
+  color:#56852f;
+  font-size:18px
+}
+.admin-tabs{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding-bottom:12px
+}
+.admin-tabs button{
+  flex-shrink:0;
+  border:1px solid #bd963d;
+  border-radius:20px;
+  padding:9px 13px;
+  background:#fff0bd;
+  color:#674d1f;
+  font-size:11px;
+  font-weight:bold
+}
+.admin-tabs button.active{
+  background:#639b34;
+  color:white
+}
+.admin-table-wrap{
+  overflow-x:auto;
+  background:#fffbed;
+  border-radius:12px;
+  border:1px solid #d1aa4d
+}
+.admin-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:10px;
+  min-width:480px
+}
+.admin-table th,.admin-table td{
+  padding:10px 8px;
+  border-bottom:1px solid #e0d2a9;
+  text-align:left;
+  vertical-align:top
+}
+.admin-table th{
+  background:#e9d18e;
+  color:#66502a
+}
+.admin-status{
+  display:inline-block;
+  padding:4px 7px;
+  border-radius:10px;
+  background:#e8edcf;
+  font-weight:bold
+}
+.admin-message{
+  padding:12px;
+  margin:10px 0;
+  background:#fff4ce;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.5
+}
+.admin-refresh{
+  width:100%;
+  padding:11px;
+  margin-bottom:12px;
+  border:0;
+  border-radius:20px;
+  background:#639b34;
+  color:white;
+  font-weight:bold
+}
 </style>
 </head>
 <body>
@@ -352,6 +452,77 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
    <button style="background:#b34b36" onclick="logout()">LOG OUT</button>
   </div>
  </section>
+ <section id="Admin" class="page">
+
+  <div class="panel">
+    <h2>🛡️ SCJ SUPER ADMIN</h2>
+    <p>Welcome to the SCJ administration centre.</p>
+    <p id="adminWelcome">Administrator: —</p>
+    <button onclick="showPage('My')">← BACK TO MY ACCOUNT</button>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="active" onclick="showAdminTab('overview',this)">Overview</button>
+    <button onclick="showAdminTab('members',this)">Members</button>
+    <button onclick="showAdminTab('deposits',this)">Deposits</button>
+    <button onclick="showAdminTab('withdrawals',this)">Withdrawals</button>
+    <button onclick="showAdminTab('products',this)">Products</button>
+    <button onclick="showAdminTab('orders',this)">Purchases</button>
+    <button onclick="showAdminTab('wallets',this)">Wallets</button>
+    <button onclick="showAdminTab('transactions',this)">Transactions</button>
+    <button onclick="showAdminTab('referrals',this)">Referrals</button>
+  </div>
+
+  <button class="admin-refresh" onclick="loadAdminDashboard()">
+    ↻ REFRESH ADMIN DATA
+  </button>
+
+  <div id="adminContent">
+
+    <div id="admin-overview" class="admin-section">
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <span>REGISTERED MEMBERS</span>
+          <strong id="adminMembersCount">—</strong>
+        </div>
+        <div class="admin-stat">
+          <span>TOTAL DEPOSITS</span>
+          <strong id="adminDepositsCount">—</strong>
+        </div>
+        <div class="admin-stat">
+          <span>PENDING DEPOSITS</span>
+          <strong id="adminPendingDeposits">—</strong>
+        </div>
+        <div class="admin-stat">
+          <span>PENDING WITHDRAWALS</span>
+          <strong id="adminPendingWithdrawals">—</strong>
+        </div>
+        <div class="admin-stat">
+          <span>PURCHASE RECORDS</span>
+          <strong id="adminOrdersCount">—</strong>
+        </div>
+        <div class="admin-stat">
+          <span>REGISTERED PRODUCTS</span>
+          <strong id="adminProductsCount">—</strong>
+        </div>
+      </div>
+      <div class="admin-message">
+        This dashboard currently displays database records.
+        Financial approvals and wallet changes are not enabled yet.
+      </div>
+    </div>
+
+    <div id="admin-members" class="admin-section hidden"></div>
+    <div id="admin-deposits" class="admin-section hidden"></div>
+    <div id="admin-withdrawals" class="admin-section hidden"></div>
+    <div id="admin-products" class="admin-section hidden"></div>
+    <div id="admin-orders" class="admin-section hidden"></div>
+    <div id="admin-wallets" class="admin-section hidden"></div>
+    <div id="admin-transactions" class="admin-section hidden"></div>
+    <div id="admin-referrals" class="admin-section hidden"></div>
+
+  </div>
+ </section>
 
  <nav class="bottom-nav">
   <button class="nav-item active" onclick="showPage('Home',this)"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg>Home</button>
@@ -467,6 +638,256 @@ const products = [
 ];
 
 let currentProfile = null;
+ // SCJ SUPER ADMIN DASHBOARD
+let scjAdminData = {};
+
+function adminIsAuthorized(){
+  return currentProfile && currentProfile.role === 'admin';
+}
+
+window.openAdminDashboard = async function(){
+
+  if(!adminIsAuthorized()){
+    showNotice('Access denied','You are not authorized to access the SCJ Admin Dashboard.');
+    return;
+  }
+
+  document.getElementById('adminWelcome').textContent =
+    'Administrator: '+currentProfile.username;
+
+  showPage('Admin');
+  await loadAdminDashboard();
+};
+
+window.showAdminTab = function(tab,button){
+
+  if(!adminIsAuthorized()) return;
+
+  document.querySelectorAll('#Admin .admin-section')
+    .forEach(section=>section.classList.add('hidden'));
+
+  const target=document.getElementById('admin-'+tab);
+
+  if(target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.admin-tabs button')
+    .forEach(b=>b.classList.remove('active'));
+
+  if(button) button.classList.add('active');
+};
+
+function adminTable(headers,rows){
+
+  if(!rows || rows.length===0){
+    return '<div class="admin-message">No records found.</div>';
+  }
+
+  return `
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>${headers.map(h=>`<th>${escapeHTML(h)}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${rows.map(row=>`
+            <tr>
+              ${row.map(value=>`<td>${escapeHTML(value ?? '—')}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function adminStatus(value){
+  return String(value || 'unknown').toUpperCase();
+}
+
+window.loadAdminDashboard = async function(){
+
+  if(!adminIsAuthorized()){
+    showNotice('Access denied','Administrator permission is required.');
+    return;
+  }
+
+  const content=document.getElementById('adminContent');
+
+  content.insertAdjacentHTML(
+    'beforeend',
+    '<p id="adminLoading" class="admin-message">Loading SCJ records...</p>'
+  );
+
+  try{
+
+    const results=await Promise.all([
+
+      scjClient.from('scj_profiles')
+        .select('id,username,phone,referral_code,role,created_at')
+        .order('created_at',{ascending:false}),
+
+      scjClient.from('scj_deposit_requests')
+        .select('id,user_id,amount,sender_phone,transaction_reference,payment_method,status,created_at')
+        .order('created_at',{ascending:false}),
+
+      scjClient.from('scj_withdrawal_requests')
+        .select('id,user_id,amount,account_name,payout_phone,payment_method,status,created_at')
+        .order('created_at',{ascending:false}),
+
+      scjClient.from('scj_orders')
+        .select('id,user_id,product_id,amount,status,created_at')
+        .order('created_at',{ascending:false}),
+
+      scjClient.from('scj_products')
+        .select('*')
+        .order('price',{ascending:true}),
+
+      scjClient.from('scj_wallets')
+        .select('user_id,balance,points,updated_at'),
+
+      scjClient.from('scj_wallet_transactions')
+        .select('id,user_id,transaction_type,amount,description,status,created_at')
+        .order('created_at',{ascending:false}),
+
+      scjClient.from('scj_referrals')
+        .select('id,referrer_id,referred_user_id,created_at')
+        .order('created_at',{ascending:false})
+
+    ]);
+
+    const errors=results.filter(result=>result.error);
+
+    if(errors.length){
+      throw new Error(errors.map(r=>r.error.message).join(' | '));
+    }
+
+    const [
+      members,
+      deposits,
+      withdrawals,
+      orders,
+      productRows,
+      wallets,
+      transactions,
+      referrals
+    ]=results.map(result=>result.data || []);
+
+    scjAdminData={
+      members,
+      deposits,
+      withdrawals,
+      orders,
+      products:productRows,
+      wallets,
+      transactions,
+      referrals
+    };
+
+    document.getElementById('adminMembersCount').textContent=members.length;
+    document.getElementById('adminDepositsCount').textContent=deposits.length;
+    document.getElementById('adminPendingDeposits').textContent=
+      deposits.filter(x=>String(x.status).toLowerCase()==='pending').length;
+    document.getElementById('adminPendingWithdrawals').textContent=
+      withdrawals.filter(x=>String(x.status).toLowerCase()==='pending').length;
+    document.getElementById('adminOrdersCount').textContent=orders.length;
+    document.getElementById('adminProductsCount').textContent=productRows.length;
+
+    document.getElementById('admin-members').innerHTML=
+      '<h3>Registered Members</h3>'+
+      adminTable(
+        ['ID','Username','Phone','Referral Code','Role','Created'],
+        members.map(x=>[
+          x.id,x.username,x.phone,x.referral_code,x.role,x.created_at
+        ])
+      );
+
+    document.getElementById('admin-deposits').innerHTML=
+      '<h3>Deposit Requests</h3>'+
+      adminTable(
+        ['ID','User ID','Amount','Sender Phone','Reference','Method','Status','Date'],
+        deposits.map(x=>[
+          x.id,x.user_id,money(x.amount),x.sender_phone,
+          x.transaction_reference,x.payment_method,adminStatus(x.status),x.created_at
+        ])
+      );
+
+    document.getElementById('admin-withdrawals').innerHTML=
+      '<h3>Withdrawal Requests</h3>'+
+      adminTable(
+        ['ID','User ID','Amount','Account Name','Payout Phone','Method','Status','Date'],
+        withdrawals.map(x=>[
+          x.id,x.user_id,money(x.amount),x.account_name,
+          x.payout_phone,x.payment_method,adminStatus(x.status),x.created_at
+        ])
+      );
+
+    document.getElementById('admin-products').innerHTML=
+      '<h3>Product Management — Current Records</h3>'+
+      adminTable(
+        ['ID','Code','Product','Price','Points','Daily Income','Duration','Active'],
+        productRows.map(x=>[
+          x.id,x.product_code,x.product_name || x.name,
+          money(x.price),x.points,x.daily_income,
+          x.duration_days+' days',
+          (x.is_active ?? x.active) ? 'ACTIVE':'INACTIVE'
+        ])
+      );
+
+    document.getElementById('admin-orders').innerHTML=
+      '<h3>Purchase Records</h3>'+
+      adminTable(
+        ['Order ID','User ID','Product ID','Amount','Status','Date'],
+        orders.map(x=>[
+          x.id,x.user_id,x.product_id,money(x.amount),
+          adminStatus(x.status),x.created_at
+        ])
+      );
+
+    document.getElementById('admin-wallets').innerHTML=
+      '<h3>Member Wallets</h3>'+
+      adminTable(
+        ['User ID','Balance','Points','Updated'],
+        wallets.map(x=>[
+          x.user_id,money(x.balance),
+          Number(x.points || 0).toLocaleString()+' PTS',x.updated_at
+        ])
+      );
+
+    document.getElementById('admin-transactions').innerHTML=
+      '<h3>Wallet Transactions</h3>'+
+      adminTable(
+        ['ID','User ID','Type','Amount','Description','Status','Date'],
+        transactions.map(x=>[
+          x.id,x.user_id,x.transaction_type,money(x.amount),
+          x.description,adminStatus(x.status),x.created_at
+        ])
+      );
+
+    document.getElementById('admin-referrals').innerHTML=
+      '<h3>Referral Records</h3>'+
+      adminTable(
+        ['ID','Referrer ID','Referred Member ID','Date'],
+        referrals.map(x=>[
+          x.id,x.referrer_id,x.referred_user_id,x.created_at
+        ])
+      );
+
+  }catch(error){
+
+    console.error('SCJ admin loading error:',error);
+
+    showNotice(
+      'Admin loading error',
+      error.message || 'Could not load administrator records.'
+    );
+
+  }finally{
+
+    document.getElementById('adminLoading')?.remove();
+
+  }
+};
+ 
 
 const money = n =>
   Number(n || 0).toLocaleString('en-US') + ' UGX';
@@ -643,6 +1064,14 @@ async function openDashboard(){
   if(profileError) throw profileError;
 
   currentProfile=profile;
+ const adminEntry=document.getElementById('adminEntry');
+
+if(adminEntry){
+  adminEntry.classList.toggle(
+    'visible',
+    profile.role === 'admin'
+  );
+   }
 
   const {data:wallet,error:walletError}=await scjClient
     .from('scj_wallets')
@@ -950,6 +1379,7 @@ function showPage(name,button){
 function logout(){
   scjClient.auth.signOut().then(()=>{
     currentProfile=null;
+   document.getElementById('adminEntry')?.classList.remove('visible');
     dashboard.classList.remove('logged-in');
     authScreen.classList.remove('hidden');
     showLogin();
