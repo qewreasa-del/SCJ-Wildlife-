@@ -1571,7 +1571,7 @@ alert('SCJ MAIN CODE REACHED');
 console.log("SCJ SCRIPT REACHED STARTUP");
 
 async function startSCJ(){
-  alert('SCJ JAVASCRIPT IS RUNNING');
+  
   initialize();
 
   const {data:{session},error}=await scjClient.auth.getSession();
@@ -1596,7 +1596,7 @@ startSCJ().catch(error=>{
 </script>
 
 <script>
-alert('TEST AFTER MAIN SCRIPT');
+
 </script>
 
 </body>
