@@ -247,6 +247,75 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   color:white;
   font-weight:bold
 }
+ 
+/* SCJ WALLET DESIGN */
+#Wallet .panel {
+  padding: 20px;
+  border: 2px solid #c49a3b;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff9e8, #f5e6bd);
+  box-shadow: 0 6px 18px rgba(75, 91, 42, .16);
+}
+
+#Wallet h2 {
+  color: #568332;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+#Wallet h3 {
+  color: #486b32;
+  font-size: 19px;
+  margin: 18px 0 12px;
+}
+
+#Wallet input,
+#Wallet select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 9px 0;
+  padding: 12px 14px;
+  border: 1.5px solid #c7a75b;
+  border-radius: 12px;
+  background: #fffdf5;
+  color: #40512e;
+  font-size: 14px;
+  outline: none;
+}
+
+#Wallet input:focus,
+#Wallet select:focus {
+  border-color: #639b34;
+  box-shadow: 0 0 0 3px rgba(99,155,52,.15);
+}
+
+#Wallet button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin: 12px 0;
+  padding: 13px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #5e9135, #a6d451);
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(65,100,35,.2);
+}
+
+#Wallet button:active {
+  transform: scale(.98);
+}
+
+#Wallet hr {
+  border: 0;
+  border-top: 1px solid #d5bd83;
+  margin: 18px 0;
+}
+
 </style>
 </head>
 <body>
@@ -1707,7 +1776,67 @@ startSCJ().catch(error=>{
 
 <script>
 
-</script>
+window.submitSCJDeposit = async function() {
+  try {
+    const { data: authData, error: authError } =
+      await scjClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    const user = authData.user;
+
+    if (!user) {
+      throw new Error('Please log in first.');
+    }
+
+    const amount = Number(
+      document.getElementById('depositAmount').value
+    );
+
+    const phone =
+      document.getElementById('depositPhone').value.trim();
+
+    const reference =
+      document.getElementById('depositReference').value.trim();
+
+    const method =
+      document.getElementById('depositMethod').value;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new Error('Enter a valid deposit amount.');
+    }
+
+    if (!phone || !reference || !method) {
+      throw new Error('Please complete all deposit details.');
+    }
+
+    const { error } = await scjClient
+      .from('scj_deposit_requests')
+      .insert({
+        user_id: user.id,
+        amount: amount,
+        sender_phone: phone,
+        transaction_reference: reference,
+        payment_method: method,
+        status: 'pending'
+      });
+
+    if (error) throw error;
+
+    showNotice(
+      'Deposit submitted',
+      'Your deposit request has been submitted successfully. Awaiting admin review.'
+    );
+
+    document.getElementById('depositAmount').value = '';
+    document.getElementById('depositPhone').value = '';
+    document.getElementById('depositReference').value = '';
+    document.getElementById('depositMethod').value = '';
+
+  } catch (error) {
+    showNotice('Deposit error', error.message);
+  }
+};
 
 </body>
 </html>
