@@ -1005,8 +1005,13 @@ window.loadAdminDashboard = async function(){
       x.payout_phone,
       adminStatus(x.status),
       String(x.status).toLowerCase() === 'pending'
-        ? `<button onclick="reviewWithdrawal('${x.id}','approved')">APPROVE</button>
-           <button onclick="reviewWithdrawal('${x.id}','rejected')">REJECT</button>`
+        ? {
+            __html: true,
+            value: `
+              <button onclick="reviewWithdrawal(${Number(x.id)},'approved')">APPROVE</button>
+              <button onclick="reviewWithdrawal(${Number(x.id)},'rejected')">REJECT</button>
+            `
+          }
         : 'REVIEWED'
     ])
   );
