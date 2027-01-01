@@ -807,15 +807,49 @@ window.loadAdminDashboard = async function(){
         ])
       );
 
-    document.getElementById('admin-deposits').innerHTML=
-      '<h3>Deposit Requests</h3>'+
-      adminTable(
-        ['ID','User ID','Amount','Sender Phone','Reference','Method','Status','Date'],
-        deposits.map(x=>[
-          x.id,x.user_id,money(x.amount),x.sender_phone,
-          x.transaction_reference,x.payment_method,adminStatus(x.status),x.created_at
-        ])
-      );
+    document.getElementById('admin-deposits').innerHTML =
+  '<h3>Deposit Requests</h3>' +
+  (deposits.length === 0
+    ? '<div class="admin-message">No deposit requests found.</div>'
+    : `
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User ID</th>
+              <th>Amount</th>
+              <th>Sender Phone</th>
+              <th>Reference</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${deposits.map(x => `
+              <tr>
+                <td>${escapeHTML(String(x.id))}</td>
+                <td>${escapeHTML(x.user_id)}</td>
+                <td>${escapeHTML(money(x.amount))}</td>
+                <td>${escapeHTML(x.sender_phone)}</td>
+                <td>${escapeHTML(x.transaction_reference)}</td>
+                <td>${escapeHTML(adminStatus(x.status))}</td>
+                <td>
+                  ${String(x.status).toLowerCase() === 'pending' ? `
+                    <button onclick="reviewDeposit('${escapeHTML(String(x.id))}','approved')">
+                      APPROVE
+                    </button>
+                    <button onclick="reviewDeposit('${escapeHTML(String(x.id))}','rejected')">
+                      REJECT
+                    </button>
+                  ` : 'REVIEWED'}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `);
 
     document.getElementById('admin-withdrawals').innerHTML=
       '<h3>Withdrawal Requests</h3>'+
