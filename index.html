@@ -1559,7 +1559,8 @@ async function loadProducts(){
     const days=Number(row.duration_days || 45);
 
     return {
-      code:row.product_code,
+  id: row.id,
+  code:row.product_code,
       name:row.product_code+' - '+(row.product_name || row.name || 'WILD ANIMAL'),
       series:original.series || row.series || 'WILDLIFE',
       animal:original.animal || '🐾',
