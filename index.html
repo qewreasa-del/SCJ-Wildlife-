@@ -563,14 +563,14 @@ window.onerror = function(message, source, line, column) {
   return false;
 };
 
-alert('SCJ ERROR CHECK READY');
+
 </script>
 
 <script>
 const SUPABASE_URL = 'https://ugxzgvcreeeikhknxzzu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_rFKrvdqt3t1BU5oK2X3EUw__TqWjjtx';
 
-alert('MAIN SCRIPT STARTED');
+
 
 if (!window.supabase) {
   alert('ERROR: Supabase library did not load.');
@@ -646,6 +646,51 @@ const products = [
 let currentProfile = null;
  // SCJ SUPER ADMIN DASHBOARD
 let scjAdminData = {};
+ window.reviewDeposit = async function(depositId, decision) {
+
+  if (!adminIsAuthorized()) {
+    showNotice('Access denied', 'Admin permission required.');
+    return;
+  }
+
+  if (!['approved', 'rejected'].includes(decision)) return;
+
+  if (!confirm(
+    'Are you sure you want to ' + decision + ' this deposit?'
+  )) return;
+
+  let note = '';
+
+  if (decision === 'rejected') {
+    note = prompt('Reason for rejection (optional):') || '';
+  }
+
+  try {
+
+    const { data, error } = await scjClient.rpc(
+      'scj_review_deposit',
+      {
+        p_deposit_id: depositId,
+        p_decision: decision,
+        p_admin_note: note
+      }
+    );
+
+    if (error) throw error;
+
+    showNotice(
+      'Deposit updated',
+      'Deposit #' + depositId + ' was ' + decision + ' successfully.'
+    );
+
+    await loadAdminDashboard();
+
+  } catch (error) {
+
+    showNotice('Deposit error', error.message);
+
+  }
+};
 
 function adminIsAuthorized(){
   return currentProfile && currentProfile.role === 'admin';
