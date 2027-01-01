@@ -697,6 +697,45 @@ const products = [
 let currentProfile = null;
  // SCJ SUPER ADMIN DASHBOARD
 let scjAdminData = {};
+ window.reviewWithdrawal = async function(withdrawalId, decision) {
+
+  if (!adminIsAuthorized()) {
+    showNotice('Access denied', 'Admin permission required.');
+    return;
+  }
+
+  if (!['approved', 'rejected'].includes(decision)) return;
+
+  if (!confirm('Are you sure you want to ' + decision + ' this withdrawal?')) {
+    return;
+  }
+
+  let note = '';
+
+  if (decision === 'rejected') {
+    note = prompt('Reason for rejection (optional):') || '';
+  }
+
+  try {
+    const { data, error } = await scjClient.rpc(
+      'scj_review_withdrawal',
+      {
+        p_withdrawal_id: Number(withdrawalId),
+        p_decision: decision,
+        p_admin_note: note
+      }
+    );
+
+    if (error) throw error;
+
+    showNotice('Withdrawal updated', 'Withdrawal #' + withdrawalId + ' was ' + decision + '.');
+
+    await loadAdminDashboard();
+
+  } catch (error) {
+    showNotice('Withdrawal error', error.message);
+  }
+};
  window.reviewDeposit = async function(depositId, decision) {
 
   if (!adminIsAuthorized()) {
@@ -778,9 +817,9 @@ window.showAdminTab = function(tab,button){
   if(button) button.classList.add('active');
 };
 
-function adminTable(headers,rows){
+function adminTable(headers, rows) {
 
-  if(!rows || rows.length===0){
+  if (!rows || rows.length === 0) {
     return '<div class="admin-message">No records found.</div>';
   }
 
@@ -788,12 +827,19 @@ function adminTable(headers,rows){
     <div class="admin-table-wrap">
       <table class="admin-table">
         <thead>
-          <tr>${headers.map(h=>`<th>${escapeHTML(h)}</th>`).join('')}</tr>
+          <tr>
+            ${headers.map(h => `<th>${escapeHTML(h)}</th>`).join('')}
+          </tr>
         </thead>
         <tbody>
-          ${rows.map(row=>`
+          ${rows.map(row => `
             <tr>
-              ${row.map(value=>`<td>${escapeHTML(value ?? '—')}</td>`).join('')}
+              ${row.map(value => `
+                <td>${value && value.__html === true
+                  ? value.value
+                  : escapeHTML(value ?? '—')}
+                </td>
+              `).join('')}
             </tr>
           `).join('')}
         </tbody>
@@ -947,15 +993,23 @@ window.loadAdminDashboard = async function(){
       </div>
     `);
 
-    document.getElementById('admin-withdrawals').innerHTML=
-      '<h3>Withdrawal Requests</h3>'+
-      adminTable(
-        ['ID','User ID','Amount','Account Name','Payout Phone','Method','Status','Date'],
-        withdrawals.map(x=>[
-          x.id,x.user_id,money(x.amount),x.account_name,
-          x.payout_phone,x.payment_method,adminStatus(x.status),x.created_at
-        ])
-      );
+    document.getElementById('admin-withdrawals').innerHTML =
+  '<h3>Withdrawal Requests</h3>' +
+  adminTable(
+    ['ID','User ID','Amount','Account Name','Phone','Status','Actions'],
+    withdrawals.map(x => [
+      x.id,
+      x.user_id,
+      money(x.amount),
+      x.account_name,
+      x.payout_phone,
+      adminStatus(x.status),
+      String(x.status).toLowerCase() === 'pending'
+        ? `<button onclick="reviewWithdrawal('${x.id}','approved')">APPROVE</button>
+           <button onclick="reviewWithdrawal('${x.id}','rejected')">REJECT</button>`
+        : 'REVIEWED'
+    ])
+  );
 
     document.getElementById('admin-products').innerHTML=
       '<h3>Product Management — Current Records</h3>'+
