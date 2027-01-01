@@ -785,7 +785,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   <div class="modal-animal" id="modalAnimal">🦁</div>
   <div class="modal-grid" id="modalMetrics"></div>
   <p class="modal-note">Review the package information carefully. Purchasing and earnings are not activated until the official SCJ backend is connected.</p>
-  <button class="primary" style="width:100%" onclick="showNotice('Purchase unavailable','The secure SCJ purchase service is not connected yet.')">CONTINUE TO PURCHASE</button>
+  <button class="primary" id="confirmSCJPurchase"
+ style="width:100%" onclick="confirmSCJPurchase()">
+ CONTINUE TO PURCHASE
+  </button>
  </div>
 </div>
 
@@ -1634,11 +1637,16 @@ function escapeHTML(value){
   })[char]);
 }
 
-function openProductModal(p){
-  document.getElementById('modalTitle').textContent=p.name;
-  document.getElementById('modalAnimal').textContent=p.animal;
 
-  document.getElementById('modalMetrics').innerHTML=`
+let selectedSCJProduct = null;
+
+function openProductModal(p) {
+  selectedSCJProduct = p;
+
+  document.getElementById('modalTitle').textContent = p.name;
+  document.getElementById('modalAnimal').textContent = p.animal;
+
+  document.getElementById('modalMetrics').innerHTML = `
     <div class="modal-metric"><span>Package price</span><strong>${money(p.price)}</strong></div>
     <div class="modal-metric"><span>Points</span><strong>${Number(p.points).toLocaleString()} PTS</strong></div>
     <div class="modal-metric"><span>Daily projected income</span><strong>${money(p.daily)}</strong></div>
@@ -1649,6 +1657,7 @@ function openProductModal(p){
 
   document.getElementById('productModal').classList.add('open');
 }
+
 
 function closeProductModal(){
   document.getElementById('productModal').classList.remove('open');
@@ -2093,6 +2102,47 @@ get('total').value = total;
     showNotice('Product update error', error.message);
   }
 };
+ 
+window.confirmSCJPurchase = async function() {
+  try {
+    if (!selectedSCJProduct || !selectedSCJProduct.id) {
+      throw new Error('Product ID is missing. Please reopen the product.');
+    }
+
+    const button = document.getElementById('confirmSCJPurchase');
+    button.disabled = true;
+    button.textContent = 'PROCESSING...';
+
+    const { data, error } = await scjClient.rpc(
+      'scj_buy_product',
+      { p_product_id: selectedSCJProduct.id }
+    );
+
+    if (error) throw error;
+    if (!data || !data.success) {
+      throw new Error('Purchase could not be completed.');
+    }
+
+    closeProductModal();
+
+    showNotice(
+      'Purchase successful',
+      'Your purchase has been recorded. Order ID: ' + data.order_id
+    );
+
+    await openDashboard();
+
+  } catch (error) {
+    showNotice('Purchase error', error.message);
+  } finally {
+    const button = document.getElementById('confirmSCJPurchase');
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'CONTINUE TO PURCHASE';
+    }
+  }
+};
+
 
  </script>
 
