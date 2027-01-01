@@ -679,31 +679,62 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 </section>
 
 
- <section id="My" class="page">
+ 
+<section id="My" class="page">
   <div class="panel">
-   <h2>👤 MY ACCOUNT</h2>
-   <p id="accountUsername">Username: Member</p>
-   <p id="accountPhone">Phone: Not available</p>
-   <p id="accountReferral">Referral code: —</p>
-   <button onclick="showPage('Team')">👥 MY TEAM & REFERRALS</button>
-   <button onclick="showPage('Rewards')">🏆 MY REWARDS</button>
-   <button
-  id="adminEntry"
-  class="admin-entry"
-  onclick="openAdminDashboard()">
-  🛡️ SUPER ADMIN DASHBOARD
-   </button>
-   <button style="background:#b34b36" onclick="logout()">LOG OUT</button>
-  </div>
- </section>
- <section id="Admin" class="page">
 
-  <div class="panel">
-    <h2>🛡️ SCJ SUPER ADMIN</h2>
-    <p>Welcome to the SCJ administration centre.</p>
-    <p id="adminWelcome">Administrator: —</p>
-    <button onclick="showPage('My')">← BACK TO MY ACCOUNT</button>
+    <h2>👤 MY ACCOUNT</h2>
+    <p>Manage your SCJ account and activities.</p>
+
+    <div style="background:#f0f7e8;padding:15px;border-radius:14px;margin:15px 0;">
+      <h3 style="margin-top:0;color:#5e9135;">ACCOUNT INFORMATION</h3>
+      <p id="accountUsername">Username: Member</p>
+      <p id="accountPhone">Phone: Not available</p>
+      <p id="accountReferral">Referral code: —</p>
+    </div>
+
+    <h3 style="color:#5e9135;">📂 MY ACTIVITIES</h3>
+
+    <button style="width:100%;margin-bottom:10px;"
+      onclick="showPage('Purchases')">
+      🛒 MY PURCHASES →
+    </button>
+
+    <button style="width:100%;margin-bottom:15px;"
+      onclick="showPage('History')">
+      📜 TRANSACTION HISTORY →
+    </button>
+
+    <h3 style="color:#5e9135;">👥 COMMUNITY & REWARDS</h3>
+
+    <button style="width:100%;margin-bottom:10px;"
+      onclick="showPage('Team')">
+      👥 MY TEAM & REFERRALS →
+    </button>
+
+    <button style="width:100%;margin-bottom:15px;"
+      onclick="showPage('Rewards')">
+      🏆 MY REWARDS →
+    </button>
+
+    <div id="adminEntry" style="margin-top:10px;">
+      <h3 style="color:#5e9135;">🛡️ ADMINISTRATION</h3>
+      <button class="admin-entry"
+        style="width:100%;margin-bottom:12px;"
+        onclick="openAdminDashboard()">
+        🛡️ SUPER ADMIN DASHBOARD →
+      </button>
+    </div>
+
+    <button
+      style="width:100%;background:#b34b36;margin-top:10px;"
+      onclick="logout()">
+      🚪 LOG OUT
+    </button>
+
   </div>
+</section>
+
 
   <div class="admin-tabs">
     <button class="active" onclick="showAdminTab('overview',this)">Overview</button>
