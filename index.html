@@ -2055,7 +2055,8 @@ window.saveSCJProduct = async function(id) {
     const points = Number(get('points').value);
     const daily = Number(get('daily').value);
     const duration = Number(get('duration').value);
-    const total = Number(get('total').value);
+    const total = daily * duration;
+get('total').value = total;
     const active = get('active').checked;
 
     if (
