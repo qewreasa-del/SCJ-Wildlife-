@@ -315,6 +315,68 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   border-top: 1px solid #d5bd83;
   margin: 18px 0;
 }
+ 
+.wallet-main {
+  padding: 18px;
+  border: 1px solid #c49a3b;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#fff9e9,#f2e8c9);
+}
+
+.wallet-balance-card {
+  padding: 24px 16px;
+  margin: 15px 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#416d2b,#8fc64b);
+  color: white;
+  text-align: center;
+  box-shadow: 0 5px 14px #526b3530;
+}
+
+.wallet-balance-card span {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.wallet-balance-card h1 {
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.wallet-balance-card p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.wallet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.wallet-main input,
+.wallet-main select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #c49a3b;
+  border-radius: 12px;
+  background: white;
+}
+
+.wallet-main button {
+  padding: 14px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#5e9135,#a6d451);
+  color: white;
+  font-weight: 900;
+  width: 100%;
+  margin: 8px 0;
+}
+
 
 </style>
 </head>
@@ -499,30 +561,48 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
  <section id="Message" class="page"><div class="panel"><h2>🛎️ Customer Services</h2><p>Welcome to SCJ customer support.</p><p>Connect your official support phone number, email or WhatsApp link here.</p></div></section>
 
- <section id="Wallet" class="page">
-  <div class="panel">
+ 
+<!-- MY WALLET PAGE -->
+<section id="Wallet" class="page">
+  <div class="panel wallet-main">
     <h2>💳 MY WALLET</h2>
+    <div class="wallet-balance-card">
+      <span>AVAILABLE BALANCE</span>
+      <h1 id="walletBalance">0 UGX</h1>
+      <p>⭐ <span id="walletPoints">0 PTS</span></p>
+    </div>
 
-    <p>Available balance:
-      <strong id="walletBalance">0 UGX</strong>
-    </p>
+    <div class="wallet-actions">
+      <button onclick="showPage('Deposit')">
+        📥 DEPOSIT
+      </button>
+      <button onclick="showPage('Withdraw')">
+        📤 WITHDRAW
+      </button>
+    </div>
 
-    <p>Available points:
-      <strong id="walletPoints">0 PTS</strong>
-    </p>
+    <h3>📜 RECENT TRANSACTIONS</h3>
+    <div id="walletHistory">
+      <p>No transactions yet.</p>
+    </div>
+  </div>
+</section>
 
-    <hr>
-
-    <h3>💰 ADD FUNDS</h3>
+<!-- DEPOSIT PAGE -->
+<section id="Deposit" class="page">
+  <div class="panel wallet-main">
+    <button onclick="showPage('Wallet')">← BACK TO WALLET</button>
+    <h2>📥 ADD FUNDS</h2>
+    <p>Submit your mobile money deposit details.</p>
 
     <input id="depositAmount" type="number"
       min="1" placeholder="Enter amount (UGX)">
 
     <input id="depositPhone" type="tel"
-      placeholder="Your payment phone number">
+      placeholder="Payment phone number">
 
     <input id="depositReference" type="text"
-      placeholder="Mobile money transaction reference">
+      placeholder="Transaction reference">
 
     <select id="depositMethod">
       <option value="">Select payment method</option>
@@ -534,12 +614,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
       SUBMIT DEPOSIT REQUEST
     </button>
 
-    <hr>
+    <div id="depositHistory"></div>
+  </div>
+</section>
 
-    <h3>💸 WITHDRAW</h3>
+<!-- WITHDRAW PAGE -->
+<section id="Withdraw" class="page">
+  <div class="panel wallet-main">
+    <button onclick="showPage('Wallet')">← BACK TO WALLET</button>
+    <h2>📤 WITHDRAW FUNDS</h2>
+    <p>Enter your withdrawal details.</p>
 
     <input id="withdrawAmount" type="number"
-      min="1" placeholder="Enter withdrawal amount">
+      min="1" placeholder="Enter amount (UGX)">
 
     <input id="withdrawAccountName" type="text"
       placeholder="Account holder name">
@@ -557,9 +644,10 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
       SUBMIT WITHDRAWAL REQUEST
     </button>
 
-    <div id="walletRequestMessage"></div>
+    <div id="withdrawHistory"></div>
   </div>
- </section>
+</section>
+
 
  <section id="My" class="page">
   <div class="panel">
@@ -1837,6 +1925,57 @@ window.submitSCJDeposit = async function() {
     showNotice('Deposit error', error.message);
   }
 };
+ 
+window.submitSCJWithdrawal = async function() {
+  try {
+    const amount = Number(
+      document.getElementById('withdrawAmount').value
+    );
+
+    const accountName =
+      document.getElementById('withdrawAccountName').value.trim();
+
+    const phone =
+      document.getElementById('withdrawPhone').value.trim();
+
+    const method =
+      document.getElementById('withdrawMethod').value;
+
+    if (!Number.isFinite(amount) || amount <= 0)
+      throw new Error('Enter a valid withdrawal amount.');
+
+    if (!accountName || !phone || !method)
+      throw new Error('Complete all withdrawal details.');
+
+    const { data, error } = await scjClient.rpc(
+      'scj_submit_withdrawal',
+      {
+        p_amount: amount,
+        p_account_name: accountName,
+        p_payout_phone: phone,
+        p_payment_method: method
+      }
+    );
+
+    if (error) throw error;
+
+    showNotice(
+      'Withdrawal submitted',
+      'Your balance has been deducted. Your request is awaiting admin review.'
+    );
+
+    document.getElementById('withdrawAmount').value = '';
+    document.getElementById('withdrawAccountName').value = '';
+    document.getElementById('withdrawPhone').value = '';
+    document.getElementById('withdrawMethod').value = '';
+
+    await openDashboard();
+
+  } catch (error) {
+    showNotice('Withdrawal error', error.message);
+  }
+};
+
 
 </body>
 </html>
