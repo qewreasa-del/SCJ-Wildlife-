@@ -1237,7 +1237,8 @@ document.getElementById('admin-products').innerHTML =
 
             <label>Total projected earnings (UGX)</label>
             <input type="number" id="scj-total-${x.id}"
-              value="${Number(total)}" min="0">
+  value="${Number(x.daily_income || 0) * Number(x.duration_days || 45)}"
+  readonly>
 
             <label>
               <input type="checkbox" id="scj-active-${x.id}"
