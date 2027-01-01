@@ -1842,6 +1842,7 @@ async function shareReferral(){
   }
 }
 
+
 function showPage(name,button){
   document.querySelectorAll('.page').forEach(page=>{
     page.classList.remove('active');
@@ -1867,7 +1868,16 @@ function showPage(name,button){
   }
 
   window.scrollTo(0,0);
+
+  if(name === 'Purchases'){
+    loadMyPurchases();
+  }
+
+  if(name === 'History'){
+    loadMyTransactionHistory();
+  }
 }
+
 
 function logout(){
   scjClient.auth.signOut().then(()=>{
