@@ -406,6 +406,48 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   color: white;
   font-weight: bold;
  }
+ 
+.admin-section.hidden {
+  display: none !important;
+}
+
+.admin-section:not(.hidden) {
+  display: block;
+  width: 100%;
+  animation: adminFade .2s ease;
+}
+
+@keyframes adminFade {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#adminContent {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-section {
+  overflow-x: auto;
+}
+
+.admin-section table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.admin-refresh {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
 
 
 </style>
@@ -2011,6 +2053,29 @@ startSCJ().catch(error=>{
   showLogin();
   loginMessage.textContent='SCJ connection error: '+error.message;
 });
+ 
+function showAdminSection(sectionName) {
+  document.querySelectorAll('#adminContent .admin-section')
+    .forEach(section => {
+      section.classList.add('hidden');
+    });
+
+  const selected = document.getElementById(
+    'admin-' + sectionName
+  );
+
+  if (!selected) return;
+
+  selected.classList.remove('hidden');
+
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    tab.classList.toggle(
+      'active',
+      tab.dataset.section === sectionName
+    );
+  });
+}
+
 </script>
 
 <script>
