@@ -832,6 +832,65 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   font-size: 11px;
 }
 
+.my-account-panel {
+  padding:18px!important;
+}
+
+.my-account-header {
+  text-align:center;
+  padding:20px 10px;
+  margin-bottom:18px;
+  background:linear-gradient(135deg,#fff0bd,#d5ae52);
+  border:1px solid #c49a3b;
+  border-radius:16px;
+}
+
+.my-account-avatar {
+  font-size:42px;
+  margin-bottom:8px;
+}
+
+.my-account-header h2 {
+  color:#76501c;
+  margin:5px 0;
+}
+
+.my-account-header p {
+  font-size:12px;
+  margin:5px 0;
+}
+
+.my-account-menu button {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+  padding:16px 13px;
+  margin:10px 0;
+  border:1px solid #cba447;
+  border-radius:13px;
+  background:linear-gradient(135deg,#fffbed,#eddfb9);
+  color:#40512e;
+  font-size:12px;
+  font-weight:900;
+}
+
+.my-account-menu button strong {
+  color:#639b34;
+  font-size:19px;
+}
+
+.my-logout-button {
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:0;
+  border-radius:13px;
+  background:#b34b36;
+  color:white;
+  font-weight:900;
+}
+
 
 </style>
 </head>
@@ -1183,60 +1242,62 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
 
  
+
 <section id="My" class="page">
-  <div class="panel">
+  <div class="panel my-account-panel">
 
-    <h2>👤 MY ACCOUNT</h2>
-    <p>Manage your SCJ account and activities.</p>
-
-    <div style="background:#f0f7e8;padding:15px;border-radius:14px;margin:15px 0;">
-      <h3 style="margin-top:0;color:#5e9135;">ACCOUNT INFORMATION</h3>
-      <p id="accountUsername">Username: Member</p>
-      <p id="accountPhone">Phone: Not available</p>
-      <p id="accountReferral">Referral code: —</p>
+    <div class="my-account-header">
+      <div class="my-account-avatar">👤</div>
+      <h2>MY ACCOUNT</h2>
+      <p>Welcome to your SCJ member space.</p>
     </div>
 
-    <h3 style="color:#5e9135;">📂 MY ACTIVITIES</h3>
+    <div class="my-account-menu">
 
-    <button style="width:100%;margin-bottom:10px;"
-      onclick="showPage('Purchases')">
-      🛒 MY PURCHASES →
-    </button>
-
-    <button style="width:100%;margin-bottom:15px;"
-      onclick="showPage('History')">
-      📜 TRANSACTION HISTORY →
-    </button>
-
-    <h3 style="color:#5e9135;">👥 COMMUNITY & REWARDS</h3>
-
-    <button style="width:100%;margin-bottom:10px;"
-      onclick="showPage('Team')">
-      👥 MY TEAM & REFERRALS →
-    </button>
-
-    <button style="width:100%;margin-bottom:15px;"
-      onclick="showPage('Rewards')">
-      🏆 MY REWARDS →
-    </button>
-
-    <div id="adminEntry" style="margin-top:10px;">
-      <h3 style="color:#5e9135;">🛡️ ADMINISTRATION</h3>
-      <button class="admin-entry"
-        style="width:100%;margin-bottom:12px;"
-        onclick="openAdminDashboard()">
-        🛡️ SUPER ADMIN DASHBOARD →
+      <button onclick="showPage('Purchases')">
+        <span>🛒 MY PURCHASES</span>
+        <strong>→</strong>
       </button>
+
+      <button onclick="showPage('History')">
+        <span>📜 TRANSACTION HISTORY</span>
+        <strong>→</strong>
+      </button>
+
+      <button onclick="showPage('Team')">
+        <span>👥 MY TEAM & REFERRALS</span>
+        <strong>→</strong>
+      </button>
+
+      <button onclick="showPage('Rewards')">
+        <span>🏆 MY REWARDS</span>
+        <strong>→</strong>
+      </button>
+
+      <button onclick="showPage('Notifications')">
+        <span>🔔 NOTIFICATIONS</span>
+        <strong>→</strong>
+      </button>
+
+      <button onclick="showPage('Support')">
+        <span>🎧 CUSTOMER SUPPORT</span>
+        <strong>→</strong>
+      </button>
+
+      <button onclick="showPage('Security')">
+        <span>🔐 SECURITY SETTINGS</span>
+        <strong>→</strong>
+      </button>
+
     </div>
 
-    <button
-      style="width:100%;background:#b34b36;margin-top:10px;"
-      onclick="logout()">
+    <button class="my-logout-button" onclick="logout()">
       🚪 LOG OUT
     </button>
 
   </div>
 </section>
+
 
  
 <!-- MY PURCHASES PAGE -->
