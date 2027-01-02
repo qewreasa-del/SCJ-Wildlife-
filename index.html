@@ -1156,6 +1156,300 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   margin-bottom: 0;
 }
 
+/* =================================
+   SCJ DASHBOARD REWARDS DESIGN
+================================= */
+
+.scj-rewards-page {
+  padding: 14px;
+  color: #40512e;
+}
+
+/* HEADER */
+
+.scj-rewards-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 15px;
+  border-radius: 17px;
+  background: linear-gradient(120deg,#dceaf3,#b9dca0,#e6efbd);
+  border: 1px solid #c8dcb5;
+  margin-bottom: 15px;
+}
+
+.scj-rewards-header-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #ffffffa8;
+  font-size: 28px;
+}
+
+.scj-rewards-header span {
+  color: #638d43;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.scj-rewards-header h2 {
+  margin: 5px 0;
+  font-size: 19px;
+  font-weight: 950;
+  color: #405c35;
+}
+
+.scj-rewards-header p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  color: #728c5b;
+}
+
+/* SUMMARY */
+
+.scj-reward-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.scj-reward-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 10px;
+  background: linear-gradient(135deg,#ffffff,#edf5e5);
+  border: 1px solid #dce8ce;
+  border-radius: 14px;
+  box-shadow: 0 3px 9px #405c3510;
+}
+
+.scj-stat-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #e2efd5;
+  font-size: 18px;
+}
+
+.scj-reward-stat span {
+  display: block;
+  font-size: 8px;
+  line-height: 1.4;
+  font-weight: 900;
+  color: #77866b;
+}
+
+.scj-reward-stat strong {
+  display: block;
+  margin-top: 5px;
+  color: #527c36;
+  font-size: 17px;
+  font-weight: 950;
+  overflow-wrap: anywhere;
+}
+
+/* TIMER */
+
+.scj-reward-timer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 14px;
+  background: linear-gradient(110deg,#315c43,#659c4b);
+  color: white;
+  margin-bottom: 12px;
+}
+
+.scj-reward-timer span {
+  font-size: 10px;
+  font-weight: 900;
+  color: #e5f1d7;
+}
+
+.scj-reward-timer p {
+  font-size: 10px;
+  margin: 5px 0 0;
+  color: #e0ebd6;
+}
+
+.scj-reward-timer strong {
+  color: #fff1bd;
+  font-size: 19px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+/* NOTE */
+
+.scj-reward-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px;
+  border-radius: 11px;
+  background: #edf4e6;
+  border: 1px solid #d6e5c8;
+  margin-bottom: 21px;
+}
+
+.scj-reward-note span {
+  font-size: 17px;
+}
+
+.scj-reward-note p {
+  margin: 0;
+  color: #687b58;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* SECTION HEADINGS */
+
+.scj-reward-section-heading {
+  margin: 19px 0 12px;
+}
+
+.scj-reward-section-heading span {
+  color: #8b9c76;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.scj-reward-section-heading h3 {
+  margin: 5px 0;
+  color: #405c35;
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.scj-team-reward-heading {
+  margin-top: 25px;
+}
+
+/* DAILY REWARD LIST */
+
+.scj-daily-rewards-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* TEAM REWARD CARDS */
+
+.scj-team-reward-card {
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#ffffff,#f1f6e9);
+  border: 1px solid #dce7ce;
+  box-shadow: 0 4px 12px #405c3510;
+}
+
+.scj-team-reward-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.scj-team-reward-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#e0edcf,#f8edc9);
+  font-size: 23px;
+}
+
+.scj-reward-tag {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #e7efd9;
+  color: #638442;
+  font-size: 8px;
+  font-weight: 950;
+}
+
+.scj-team-reward-card h3 {
+  margin: 13px 0 7px;
+  font-size: 13px;
+  color: #405c35;
+  font-weight: 950;
+}
+
+.scj-team-reward-amount {
+  color: #b0832d;
+  font-size: 22px;
+  font-weight: 950;
+  margin-bottom: 7px;
+}
+
+.scj-team-reward-card > p {
+  color: #7b8870;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+/* PROGRESS */
+
+.scj-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #78866c;
+  margin-bottom: 7px;
+}
+
+.scj-progress-heading strong {
+  color: #5d8b3b;
+}
+
+.scj-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e3eadb;
+}
+
+.scj-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#6da34a,#c4a044);
+}
+
+/* VERIFICATION BUTTON */
+
+.scj-reward-disabled {
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 7px;
+  border: 1px solid #e1e5d8;
+  border-radius: 9px;
+  background: #edf0e9;
+  color: #87917e;
+  font-size: 9px;
+  font-weight: 900;
+  cursor: not-allowed;
+}
+
 
 
 </style>
@@ -1302,42 +1596,158 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   </div>
  </section>
 
- <section id="Rewards" class="page">
-  <div class="rewards-heading"><h2>🏆 SCJ DAILY REWARDS</h2><p>NEW REWARDS EVERY 24 HOURS</p></div>
-  <div class="reward-summary">
-   <div class="reward-stat"><span>🎁 AVAILABLE REWARDS</span><strong id="availableRewards">0</strong></div>
-   <div class="reward-stat"><span>💰 REWARDS COLLECTED</span><strong id="collectedRewards">0 UGX</strong></div>
+ 
+<!-- SCJ DAILY REWARDS -->
+<section id="Rewards" class="page">
+
+  <div class="scj-rewards-page">
+
+    <!-- REWARDS HEADER -->
+    <div class="scj-rewards-header">
+      <div class="scj-rewards-header-icon">🏆</div>
+      <div>
+        <span>SCJ WILDLIFE COLLECTION</span>
+        <h2>DAILY REWARDS</h2>
+        <p>NEW REWARDS EVERY 24 HOURS</p>
+      </div>
+    </div>
+
+    <!-- REWARD SUMMARY -->
+    <div class="scj-reward-summary">
+
+      <div class="scj-reward-stat">
+        <div class="scj-stat-icon">🎁</div>
+        <div>
+          <span>AVAILABLE REWARDS</span>
+          <strong id="availableRewards">0</strong>
+        </div>
+      </div>
+
+      <div class="scj-reward-stat">
+        <div class="scj-stat-icon">💰</div>
+        <div>
+          <span>REWARDS COLLECTED</span>
+          <strong id="collectedRewards">0 UGX</strong>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="scj-reward-timer">
+      <div>
+        <span>⏳ NEXT REWARD ROTATION</span>
+        <p>New daily rewards arrive in</p>
+      </div>
+      <strong id="rewardTimer">24:00:00</strong>
+    </div>
+
+    <div class="scj-reward-note">
+      <span>ℹ️</span>
+      <p>Daily reward collections rotate every 24 hours in this demo. Real reward expiry and crediting must be controlled by the SCJ server.</p>
+    </div>
+
+    <!-- DAILY REWARDS -->
+    <div class="scj-reward-section-heading">
+      <div>
+        <span>🎁 SPECIAL OFFERS</span>
+        <h3>🔥 TODAY'S SPECIAL REWARDS</h3>
+      </div>
+    </div>
+
+    <div id="dailyRewards" class="scj-daily-rewards-list">
+      <!-- Daily reward cards are loaded by your existing JavaScript -->
+    </div>
+
+    <!-- TEAM REWARDS -->
+    <div class="scj-reward-section-heading scj-team-reward-heading">
+      <div>
+        <span>GROW YOUR COMMUNITY</span>
+        <h3>🏆 TEAM ACHIEVEMENT REWARDS</h3>
+      </div>
+    </div>
+
+    <!-- REGISTER 5 -->
+    <div class="scj-team-reward-card">
+      <div class="scj-team-reward-top">
+        <div class="scj-team-reward-icon">👥</div>
+        <span class="scj-reward-tag">REGISTRATION BONUS</span>
+      </div>
+
+      <h3>REGISTER 5 PEOPLE</h3>
+      <div class="scj-team-reward-amount">2,000 UGX</div>
+
+      <p>Register 5 eligible members through your referral link.</p>
+
+      <div class="scj-progress-heading">
+        <span>Registration progress</span>
+        <strong id="progress5Text">0 / 5</strong>
+      </div>
+
+      <div class="scj-progress-track">
+        <div class="scj-progress-fill" id="progress5"></div>
+      </div>
+
+      <button disabled class="scj-reward-disabled">
+        🔒 SERVER VERIFICATION REQUIRED
+      </button>
+    </div>
+
+    <!-- REGISTER 20 -->
+    <div class="scj-team-reward-card">
+      <div class="scj-team-reward-top">
+        <div class="scj-team-reward-icon">🌟</div>
+        <span class="scj-reward-tag">TEAM GROWTH BONUS</span>
+      </div>
+
+      <h3>REGISTER 20 PEOPLE</h3>
+      <div class="scj-team-reward-amount">8,000 UGX</div>
+
+      <p>Register 20 eligible members through your referral link.</p>
+
+      <div class="scj-progress-heading">
+        <span>Registration progress</span>
+        <strong id="progress20Text">0 / 20</strong>
+      </div>
+
+      <div class="scj-progress-track">
+        <div class="scj-progress-fill" id="progress20"></div>
+      </div>
+
+      <button disabled class="scj-reward-disabled">
+        🔒 SERVER VERIFICATION REQUIRED
+      </button>
+    </div>
+
+    <!-- LEOPARD BONUS -->
+    <div class="scj-team-reward-card">
+      <div class="scj-team-reward-top">
+        <div class="scj-team-reward-icon">🐆</div>
+        <span class="scj-reward-tag">LEOPARD BONUS</span>
+      </div>
+
+      <h3>2 ACTIVE L3 – LEOPARD MEMBERS</h3>
+      <div class="scj-team-reward-amount">10,000 UGX</div>
+
+      <p>Get 2 eligible active members to purchase L3 – LEOPARD.</p>
+
+      <div class="scj-progress-heading">
+        <span>L3 purchase progress</span>
+        <strong>0 / 2</strong>
+      </div>
+
+      <div class="scj-progress-track">
+        <div class="scj-progress-fill" style="width:0%"></div>
+      </div>
+
+      <button disabled class="scj-reward-disabled">
+        🔒 SERVER VERIFICATION REQUIRED
+      </button>
+    </div>
+
   </div>
-  <div class="timer-box"><span>⏳ NEXT REWARD ROTATION IN</span><strong id="rewardTimer">24:00:00</strong></div>
-  <div class="reward-note">Daily reward collections rotate every 24 hours in this demo. Real reward expiry and crediting must be controlled by the SCJ server.</div>
-  <h3 class="section-title">🔥 TODAY'S SPECIAL REWARDS</h3>
-  <div id="dailyRewards"></div>
-  <h3 class="section-title">🏆 TEAM ACHIEVEMENT REWARDS</h3>
-  <div class="reward-card">
-   <div class="reward-top"><div class="reward-icon">👥</div><span class="reward-tag">REGISTRATION BONUS</span></div>
-   <h3>REGISTER 5 PEOPLE</h3><div class="reward-amount">2,000 UGX</div>
-   <p class="reward-description">Register 5 eligible members through your referral link.</p>
-   <div class="progress-line"><span>Registration progress</span><span id="progress5Text">0 / 5</span></div>
-   <div class="progress-track"><div class="progress-fill" id="progress5"></div></div>
-   <button disabled>SERVER VERIFICATION REQUIRED</button>
-  </div>
-  <div class="reward-card">
-   <div class="reward-top"><div class="reward-icon">🌟</div><span class="reward-tag">TEAM GROWTH BONUS</span></div>
-   <h3>REGISTER 20 PEOPLE</h3><div class="reward-amount">8,000 UGX</div>
-   <p class="reward-description">Register 20 eligible members through your referral link.</p>
-   <div class="progress-line"><span>Registration progress</span><span id="progress20Text">0 / 20</span></div>
-   <div class="progress-track"><div class="progress-fill" id="progress20"></div></div>
-   <button disabled>SERVER VERIFICATION REQUIRED</button>
-  </div>
-  <div class="reward-card">
-   <div class="reward-top"><div class="reward-icon">🐆</div><span class="reward-tag">LEOPARD BONUS</span></div>
-   <h3>2 ACTIVE L3 – LEOPARD MEMBERS</h3><div class="reward-amount">10,000 UGX</div>
-   <p class="reward-description">Get 2 eligible active members to purchase L3 – LEOPARD.</p>
-   <div class="progress-line"><span>L3 purchase progress</span><span>0 / 2</span></div>
-   <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-   <button disabled>SERVER VERIFICATION REQUIRED</button>
-  </div>
- </section>
+</section>
+
 
  <section id="Message" class="page"><div class="panel"><h2>🛎️ Customer Services</h2><p>Welcome to SCJ customer support.</p><p>Connect your official support phone number, email or WhatsApp link here.</p></div></section>
 
