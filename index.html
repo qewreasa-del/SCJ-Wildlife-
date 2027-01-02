@@ -637,31 +637,86 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
  <section id="Message" class="page"><div class="panel"><h2>🛎️ Customer Services</h2><p>Welcome to SCJ customer support.</p><p>Connect your official support phone number, email or WhatsApp link here.</p></div></section>
 
  
+
 <!-- MY WALLET PAGE -->
 <section id="Wallet" class="page">
-  <div class="panel wallet-main">
-    <h2>💳 MY WALLET</h2>
+  <div class="wallet-luxury">
+
+    <div class="wallet-heading">
+      <div>
+        <span class="wallet-eyebrow">SCJ WILDLIFE COLLECTION</span>
+        <h2>My Wallet</h2>
+        <p>Manage your funds and rewards</p>
+      </div>
+      <div class="wallet-icon">💳</div>
+    </div>
+
+    <!-- BALANCE CARD -->
     <div class="wallet-balance-card">
-      <span>AVAILABLE BALANCE</span>
+      <div class="wallet-card-top">
+        <span>AVAILABLE BALANCE</span>
+        <span class="wallet-status">● ACTIVE</span>
+      </div>
+
       <h1 id="walletBalance">0 UGX</h1>
-      <p>⭐ <span id="walletPoints">0 PTS</span></p>
+
+      <div class="wallet-gold-line"></div>
+
+      <div class="wallet-points-row">
+        <div>
+          <span class="wallet-small-label">REWARD POINTS</span>
+          <strong>⭐ <span id="walletPoints">0 PTS</span></strong>
+        </div>
+        <div class="wallet-card-animal">🦁</div>
+      </div>
+
+      <div class="wallet-card-footer">
+        <span>SCJ DIGITAL WALLET</span>
+        <span>SECURE ACCOUNT</span>
+      </div>
     </div>
 
-    <div class="wallet-actions">
-      <button onclick="showPage('Deposit')">
-        📥 DEPOSIT
+    <!-- WALLET ACTIONS -->
+    <div class="wallet-action-grid">
+
+      <button class="wallet-action deposit-action"
+              onclick="showPage('Deposit')">
+        <span class="wallet-action-icon">📥</span>
+        <strong>ADD FUNDS</strong>
+        <small>Deposit money</small>
       </button>
-      <button onclick="showPage('Withdraw')">
-        📤 WITHDRAW
+
+      <button class="wallet-action withdraw-action"
+              onclick="showPage('Withdraw')">
+        <span class="wallet-action-icon">📤</span>
+        <strong>WITHDRAW</strong>
+        <small>Request payout</small>
       </button>
+
     </div>
 
-    <h3>📜 RECENT TRANSACTIONS</h3>
-    <div id="walletHistory">
-      <p>No transactions yet.</p>
+    <!-- TRANSACTION HISTORY -->
+    <div class="wallet-history-card">
+      <div class="wallet-history-heading">
+        <div>
+          <span class="wallet-eyebrow">ACCOUNT ACTIVITY</span>
+          <h3>Recent Transactions</h3>
+        </div>
+        <span class="wallet-history-icon">📜</span>
+      </div>
+
+      <div id="walletHistory" class="wallet-history-content">
+        <p>No transactions yet.</p>
+      </div>
     </div>
+
+    <div class="wallet-security-note">
+      🔒 Your SCJ wallet activity is displayed securely.
+    </div>
+
   </div>
 </section>
+
 
 <!-- DEPOSIT PAGE -->
 <section id="Deposit" class="page">
