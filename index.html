@@ -1618,14 +1618,22 @@ async function openDashboard(){
   if(profileError) throw profileError;
 
   currentProfile=profile;
- const adminEntry=document.getElementById('adminEntry');
+ const adminEntry = document.getElementById('adminEntry');
+const adminContent = document.getElementById('adminContent');
 
-if(adminEntry){
+if (adminEntry) {
   adminEntry.classList.toggle(
     'visible',
     profile.role === 'admin'
   );
-   }
+}
+
+if (adminContent) {
+  adminContent.classList.toggle(
+    'hidden',
+    profile.role !== 'admin'
+  );
+}
 
   const {data:wallet,error:walletError}=await scjClient
     .from('scj_wallets')
