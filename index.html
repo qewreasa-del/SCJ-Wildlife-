@@ -843,48 +843,59 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
     ↻ REFRESH ADMIN DATA
   </button>
 
-  <div id="adminContent">
+  
+<div id="adminContent">
 
-    <div id="admin-overview" class="admin-section">
-      <div class="admin-stats">
-        <div class="admin-stat">
-          <span>REGISTERED MEMBERS</span>
-          <strong id="adminMembersCount">—</strong>
-        </div>
-        <div class="admin-stat">
-          <span>TOTAL DEPOSITS</span>
-          <strong id="adminDepositsCount">—</strong>
-        </div>
-        <div class="admin-stat">
-          <span>PENDING DEPOSITS</span>
-          <strong id="adminPendingDeposits">—</strong>
-        </div>
-        <div class="admin-stat">
-          <span>PENDING WITHDRAWALS</span>
-          <strong id="adminPendingWithdrawals">—</strong>
-        </div>
-        <div class="admin-stat">
-          <span>PURCHASE RECORDS</span>
-          <strong id="adminOrdersCount">—</strong>
-        </div>
-        <div class="admin-stat">
-          <span>REGISTERED PRODUCTS</span>
-          <strong id="adminProductsCount">—</strong>
-        </div>
+  <!-- OVERVIEW PAGE -->
+  <div id="admin-overview" class="admin-section">
+    <div class="admin-stats">
+
+      <div class="admin-stat">
+        <span>REGISTERED MEMBERS</span>
+        <strong id="adminMembersCount">—</strong>
       </div>
-      
 
-    <div id="admin-members" class="admin-section hidden"></div>
-    <div id="admin-deposits" class="admin-section hidden"></div>
-    <div id="admin-withdrawals" class="admin-section hidden"></div>
-    <div id="admin-products" class="admin-section hidden"></div>
-    <div id="admin-orders" class="admin-section hidden"></div>
-    <div id="admin-wallets" class="admin-section hidden"></div>
-    <div id="admin-transactions" class="admin-section hidden"></div>
-    <div id="admin-referrals" class="admin-section hidden"></div>
+      <div class="admin-stat">
+        <span>TOTAL DEPOSITS</span>
+        <strong id="adminDepositsCount">—</strong>
+      </div>
 
+      <div class="admin-stat">
+        <span>PENDING DEPOSITS</span>
+        <strong id="adminPendingDeposits">—</strong>
+      </div>
+
+      <div class="admin-stat">
+        <span>PENDING WITHDRAWALS</span>
+        <strong id="adminPendingWithdrawals">—</strong>
+      </div>
+
+      <div class="admin-stat">
+        <span>PURCHASE RECORDS</span>
+        <strong id="adminOrdersCount">—</strong>
+      </div>
+
+      <div class="admin-stat">
+        <span>REGISTERED PRODUCTS</span>
+        <strong id="adminProductsCount">—</strong>
+      </div>
+
+    </div>
   </div>
- </section>
+
+  <!-- OTHER ADMIN PAGES -->
+  <div id="admin-members" class="admin-section hidden"></div>
+  <div id="admin-deposits" class="admin-section hidden"></div>
+  <div id="admin-withdrawals" class="admin-section hidden"></div>
+  <div id="admin-products" class="admin-section hidden"></div>
+  <div id="admin-orders" class="admin-section hidden"></div>
+  <div id="admin-wallets" class="admin-section hidden"></div>
+  <div id="admin-transactions" class="admin-section hidden"></div>
+  <div id="admin-referrals" class="admin-section hidden"></div>
+
+</div>
+</section>
+
 
  <nav class="bottom-nav">
   <button class="nav-item active" onclick="showPage('Home',this)"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg>Home</button>
