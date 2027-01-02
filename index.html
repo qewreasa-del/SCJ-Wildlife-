@@ -1297,6 +1297,92 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
   </div>
 </section>
+ 
+<section id="Notifications" class="page">
+  <div class="panel">
+    <h2>🔔 NOTIFICATIONS</h2>
+    <p>Stay updated with your SCJ account activities.</p>
+
+    <div id="scjNotifications">
+      <div style="text-align:center;padding:30px 10px;">
+        <div style="font-size:38px;">🔔</div>
+        <h3>No notifications yet</h3>
+        <p>Your account updates will appear here.</p>
+      </div>
+    </div>
+
+    <button onclick="showPage('My')">
+      ← BACK TO MY ACCOUNT
+    </button>
+  </div>
+</section>
+
+
+<section id="Support" class="page">
+  <div class="panel">
+    <h2>🎧 CUSTOMER SUPPORT</h2>
+    <p>We're here to help you with your SCJ account.</p>
+
+    <div style="background:#f2f8e9;padding:18px;border-radius:14px;margin:15px 0;">
+      <div style="font-size:35px;text-align:center;">💬</div>
+      <h3 style="text-align:center;">NEED HELP?</h3>
+      <p style="text-align:center;">
+        Contact our support team for assistance with your account,
+        purchases, deposits and withdrawals.
+      </p>
+    </div>
+
+    <button onclick="showNotice('Customer Support','Support contact details will be added here.')">
+      💬 CONTACT SUPPORT
+    </button>
+
+    <button onclick="showPage('My')" style="margin-top:10px;">
+      ← BACK TO MY ACCOUNT
+    </button>
+  </div>
+</section>
+ 
+<section id="Security" class="page">
+  <div class="panel">
+    <h2>🔐 SECURITY SETTINGS</h2>
+    <p>Manage the security of your SCJ account.</p>
+
+    <div style="background:#f2f8e9;padding:16px;border-radius:14px;margin:15px 0;">
+      <h3>🔑 CHANGE PASSWORD</h3>
+      <p>Update your password to help protect your account.</p>
+
+      <input
+        type="password"
+        id="scjCurrentPassword"
+        placeholder="Current password"
+        autocomplete="current-password"
+      >
+
+      <input
+        type="password"
+        id="scjNewPassword"
+        placeholder="New password"
+        autocomplete="new-password"
+      >
+
+      <input
+        type="password"
+        id="scjConfirmPassword"
+        placeholder="Confirm new password"
+        autocomplete="new-password"
+      >
+
+      <button onclick="changeSCJPassword()">
+        🔐 UPDATE PASSWORD
+      </button>
+    </div>
+
+    <button onclick="showPage('My')">
+      ← BACK TO MY ACCOUNT
+    </button>
+  </div>
+</section>
+
 
 
  
@@ -2919,6 +3005,67 @@ window.confirmSCJPurchase = async function() {
     }
   }
 };
+ 
+window.changeSCJPassword = async function() {
+  try {
+    const currentPassword =
+      document.getElementById('scjCurrentPassword').value;
+
+    const newPassword =
+      document.getElementById('scjNewPassword').value;
+
+    const confirmPassword =
+      document.getElementById('scjConfirmPassword').value;
+
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      return showNotice('Missing details', 'Please fill in all password fields.');
+    }
+
+    if (newPassword.length < 8) {
+      return showNotice('Weak password', 'Your new password must have at least 8 characters.');
+    }
+
+    if (newPassword !== confirmPassword) {
+      return showNotice('Password mismatch', 'Your new passwords do not match.');
+    }
+
+    const { data: userData, error: userError } =
+      await scjClient.auth.getUser();
+
+    if (userError) throw userError;
+
+    if (!userData.user || !userData.user.email) {
+      throw new Error('Please log in again before changing your password.');
+    }
+
+    const { error: verifyError } =
+      await scjClient.auth.signInWithPassword({
+        email: userData.user.email,
+        password: currentPassword
+      });
+
+    if (verifyError) {
+      throw new Error('Your current password is incorrect.');
+    }
+
+    const { error: updateError } =
+      await scjClient.auth.updateUser({
+        password: newPassword
+      });
+
+    if (updateError) throw updateError;
+
+    document.getElementById('scjCurrentPassword').value = '';
+    document.getElementById('scjNewPassword').value = '';
+    document.getElementById('scjConfirmPassword').value = '';
+
+    showNotice('Success', 'Your password has been changed successfully.');
+
+  } catch (error) {
+    showNotice('Password error', error.message);
+  }
+};
+
 
 
  </script>
