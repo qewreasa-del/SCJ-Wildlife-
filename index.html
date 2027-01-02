@@ -645,17 +645,22 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
     <div class="wallet-heading">
       <div>
         <span class="wallet-eyebrow">SCJ WILDLIFE COLLECTION</span>
-        <h2>My Wallet</h2>
+        <h2>MY WALLET</h2>
         <p>Manage your funds and rewards</p>
       </div>
-      <div class="wallet-icon">💳</div>
+      <div class="wallet-icon">
+        <i data-lucide="wallet-cards"></i>
+      </div>
     </div>
 
     <!-- BALANCE CARD -->
     <div class="wallet-balance-card">
+
       <div class="wallet-card-top">
-        <span>AVAILABLE BALANCE</span>
-        <span class="wallet-status">● ACTIVE</span>
+        <span>TOTAL AVAILABLE BALANCE</span>
+        <span class="wallet-status">
+          <i data-lucide="check-circle"></i> ACTIVE
+        </span>
       </div>
 
       <h1 id="walletBalance">0 UGX</h1>
@@ -665,15 +670,22 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
       <div class="wallet-points-row">
         <div>
           <span class="wallet-small-label">REWARD POINTS</span>
-          <strong>⭐ <span id="walletPoints">0 PTS</span></strong>
+          <strong>
+            <i data-lucide="star"></i>
+            <span id="walletPoints">0 PTS</span>
+          </strong>
         </div>
-        <div class="wallet-card-animal">🦁</div>
+
+        <div class="wallet-card-animal">
+          <i data-lucide="paw-print"></i>
+        </div>
       </div>
 
       <div class="wallet-card-footer">
         <span>SCJ DIGITAL WALLET</span>
         <span>SECURE ACCOUNT</span>
       </div>
+
     </div>
 
     <!-- WALLET ACTIONS -->
@@ -681,14 +693,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
       <button class="wallet-action deposit-action"
               onclick="showPage('Deposit')">
-        <span class="wallet-action-icon">📥</span>
-        <strong>ADD FUNDS</strong>
-        <small>Deposit money</small>
+        <span class="wallet-action-icon">
+          <i data-lucide="plus-circle"></i>
+        </span>
+        <strong>DEPOSIT</strong>
+        <small>Add funds</small>
       </button>
 
       <button class="wallet-action withdraw-action"
               onclick="showPage('Withdraw')">
-        <span class="wallet-action-icon">📤</span>
+        <span class="wallet-action-icon">
+          <i data-lucide="wallet-cards"></i>
+        </span>
         <strong>WITHDRAW</strong>
         <small>Request payout</small>
       </button>
@@ -697,25 +713,32 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
     <!-- TRANSACTION HISTORY -->
     <div class="wallet-history-card">
+
       <div class="wallet-history-heading">
         <div>
           <span class="wallet-eyebrow">ACCOUNT ACTIVITY</span>
           <h3>Recent Transactions</h3>
         </div>
-        <span class="wallet-history-icon">📜</span>
+
+        <span class="wallet-history-icon">
+          <i data-lucide="history"></i>
+        </span>
       </div>
 
       <div id="walletHistory" class="wallet-history-content">
         <p>No transactions yet.</p>
       </div>
+
     </div>
 
     <div class="wallet-security-note">
-      🔒 Your SCJ wallet activity is displayed securely.
+      <i data-lucide="shield-check"></i>
+      Your wallet activity is protected.
     </div>
 
   </div>
 </section>
+
 
 
 <!-- DEPOSIT PAGE -->
