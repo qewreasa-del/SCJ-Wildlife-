@@ -1449,6 +1449,168 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   font-weight: 900;
   cursor: not-allowed;
 }
+ 
+.scj-wallet-page{
+  padding:15px;
+  color:#40512e;
+}
+
+.scj-wallet-heading{
+  margin-bottom:18px;
+}
+
+.scj-wallet-heading h2{
+  margin:0;
+  font-size:23px;
+  font-weight:900;
+}
+
+.scj-wallet-heading p{
+  margin:6px 0 0;
+  color:#718064;
+  font-size:12px;
+}
+
+.scj-wallet-balance{
+  background:linear-gradient(135deg,#426e35,#79a34b);
+  color:white;
+  padding:21px;
+  border-radius:18px;
+  box-shadow:0 5px 14px rgba(54,92,39,.15);
+}
+
+.scj-wallet-balance-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:10px;
+  font-weight:800;
+}
+
+.scj-wallet-active{
+  color:#e4ffce;
+}
+
+.scj-wallet-balance h1{
+  font-size:30px;
+  margin:23px 0;
+  font-weight:900;
+}
+
+.scj-wallet-points{
+  border-top:1px solid rgba(255,255,255,.3);
+  padding-top:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.scj-wallet-points span{
+  font-size:10px;
+  font-weight:700;
+}
+
+.scj-wallet-points strong{
+  font-size:16px;
+}
+
+.scj-wallet-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:17px 0;
+}
+
+.scj-wallet-button{
+  border:0;
+  border-radius:15px;
+  padding:16px 12px;
+  text-align:left;
+  min-height:125px;
+  color:#40512e;
+  cursor:pointer;
+}
+
+.scj-wallet-button.deposit{
+  background:#e2efd7;
+}
+
+.scj-wallet-button.withdraw{
+  background:#e0ebf4;
+}
+
+.scj-wallet-button span{
+  display:block;
+  font-size:25px;
+  margin-bottom:10px;
+}
+
+.scj-wallet-button strong{
+  display:block;
+  font-size:14px;
+}
+
+.scj-wallet-button small{
+  display:block;
+  margin-top:5px;
+  font-size:10px;
+  color:#68745f;
+}
+
+.scj-wallet-activity{
+  background:#fff;
+  border:1px solid #e3ead9;
+  border-radius:16px;
+  padding:16px;
+}
+
+.scj-wallet-activity-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:13px;
+  border-bottom:1px solid #edf0e8;
+}
+
+.scj-wallet-activity-heading span{
+  font-size:10px;
+  color:#82936c;
+  font-weight:800;
+}
+
+.scj-wallet-activity-heading h3{
+  font-size:14px;
+  margin:5px 0 0;
+}
+
+.scj-history-icon{
+  font-size:22px;
+  background:#edf4e5;
+  padding:10px;
+  border-radius:12px;
+}
+
+.scj-wallet-empty{
+  text-align:center;
+  padding:25px 10px;
+}
+
+.scj-wallet-empty div{
+  font-size:32px;
+  margin-bottom:9px;
+}
+
+.scj-wallet-empty strong{
+  font-size:13px;
+}
+
+.scj-wallet-empty p{
+  font-size:11px;
+  color:#87917d;
+  margin:7px 0 0;
+}
+
 
 
 
@@ -1754,97 +1916,68 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
  
 
 
-<!-- MY WALLET PAGE -->
 <section id="Wallet" class="page">
-  <div class="wallet-luxury">
+  <div class="scj-wallet-page">
 
-    <div class="wallet-heading">
+    <div class="scj-wallet-heading">
       <div>
-        <span class="wallet-eyebrow">🦁 SCJ WILDLIFE</span>
-        <h2>MY WALLET</h2>
+        <h2>💳 MY WALLET</h2>
         <p>Your funds and reward points</p>
-      </div>
-      <div class="wallet-icon">
-        <i data-lucide="wallet-cards"></i>
       </div>
     </div>
 
-    <!-- MAIN BALANCE -->
-    <div class="wallet-balance-card">
-
-      <div class="wallet-card-top">
+    <div class="scj-wallet-balance">
+      <div class="scj-wallet-balance-top">
         <span>AVAILABLE BALANCE</span>
-        <span class="wallet-status">
-          <i data-lucide="check-circle"></i> ACTIVE
-        </span>
+        <span class="scj-wallet-active">● ACTIVE</span>
       </div>
 
       <h1 id="walletBalance">0 UGX</h1>
 
-      <div class="wallet-gold-line"></div>
-
-      <div class="wallet-points-row">
-        <div>
-          <span class="wallet-small-label">YOUR REWARD POINTS</span>
-          <strong>
-            <i data-lucide="star"></i>
-            <span id="walletPoints">0 PTS</span>
-          </strong>
-        </div>
-        <div class="wallet-card-animal">🦁</div>
+      <div class="scj-wallet-points">
+        <span>⭐ YOUR REWARD POINTS</span>
+        <strong id="walletPoints">0 PTS</strong>
       </div>
-
     </div>
 
-    <!-- WALLET ACTIONS -->
-    <div class="wallet-action-grid">
+    <div class="scj-wallet-actions">
 
-      <button class="wallet-action deposit-action"
-              onclick="showPage('Deposit')">
-        <span class="wallet-action-icon">
-          <i data-lucide="plus-circle"></i>
-        </span>
+      <button onclick="showPage('Deposit')" class="scj-wallet-button deposit">
+        <span>＋</span>
         <strong>DEPOSIT</strong>
         <small>Add money to wallet</small>
       </button>
 
-      <button class="wallet-action withdraw-action"
-              onclick="showPage('Withdraw')">
-        <span class="wallet-action-icon">
-          <i data-lucide="arrow-up-circle"></i>
-        </span>
+      <button onclick="showPage('Withdraw')" class="scj-wallet-button withdraw">
+        <span>↗</span>
         <strong>WITHDRAW</strong>
         <small>Request payout</small>
       </button>
 
     </div>
 
-    <!-- TRANSACTIONS -->
-    <div class="wallet-history-card">
-
-      <div class="wallet-history-heading">
+    <div class="scj-wallet-activity">
+      <div class="scj-wallet-activity-heading">
         <div>
-          <span class="wallet-eyebrow">YOUR ACTIVITY</span>
+          <span>YOUR ACTIVITY</span>
           <h3>TRANSACTION HISTORY</h3>
         </div>
-
-        <span class="wallet-history-icon">
-          <i data-lucide="history"></i>
-        </span>
+        <span class="scj-history-icon">📜</span>
       </div>
 
-      <div id="walletHistory" class="wallet-history-content">
-        <div class="wallet-empty">
-          <i data-lucide="receipt-text"></i>
+      <div id="walletHistory">
+        <div class="scj-wallet-empty">
+          <div>📂</div>
           <strong>No transactions yet</strong>
           <p>Your wallet transactions will appear here.</p>
         </div>
       </div>
-
     </div>
 
   </div>
 </section>
+
+
 
 
 
