@@ -702,7 +702,10 @@ body{
   padding:13px 5px!important;
  }
 }
-
+/* Hide bottom navigation when logged out */
+.bottom-nav {
+  display: none;
+}
 
 </style>
 </head>
@@ -1016,8 +1019,24 @@ function showPage(name,button){
  if(button)button.classList.add('active');else document.querySelectorAll('.nav-item').forEach(n=>{if((n.getAttribute('onclick')||'').includes("showPage('"+name+"'"))n.classList.add('active');});
  window.scrollTo(0,0);if(name==='Purchases')loadMyPurchases();if(name==='History')loadMyTransactionHistory();if(name==='Wallet')loadMyTransactionHistory();
 }
-function logout(){scjClient.auth.signOut().then(()=>{currentProfile=null;$('dashboard').classList.remove('logged-in');$('authScreen').classList.remove('hidden');showLogin();window.scrollTo(0,0);}).catch(e=>showNotice('Logout error',e.message));}
-function forgotPassword(){showNotice('Password recovery','Secure password recovery has not been connected yet. Please contact SCJ support.');}
+function logout(){
+  scjClient.auth.signOut().then(()=>{
+    currentProfile=null;
+
+    $('dashboard').classList.remove('logged-in');
+    $('dashboard').classList.add('hidden');
+
+    $('authScreen').classList.remove('hidden');
+
+    showLogin();
+    window.scrollTo(0,0);
+
+  }).catch(e=>showNotice('Logout error',e.message));
+}
+
+function forgotPassword(){
+  showNotice('Password recovery','Secure password recovery has not been connected yet. Please contact SCJ support.');
+}
 async function loadMyPurchases(){
  try{const {data:{user},error:ae}=await scjClient.auth.getUser();if(ae)throw ae;if(!user)throw new Error('Please log in first.');
  const {data,error}=await scjClient.from('scj_orders').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;
