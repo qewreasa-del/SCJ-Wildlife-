@@ -808,17 +808,36 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
 
 
-  <div class="admin-tabs">
-    <button class="active" onclick="showAdminTab('overview',this)">Overview</button>
-    <button onclick="showAdminTab('members',this)">Members</button>
-    <button onclick="showAdminTab('deposits',this)">Deposits</button>
-    <button onclick="showAdminTab('withdrawals',this)">Withdrawals</button>
-    <button onclick="showAdminTab('products',this)">Products</button>
-    <button onclick="showAdminTab('orders',this)">Purchases</button>
-    <button onclick="showAdminTab('wallets',this)">Wallets</button>
-    <button onclick="showAdminTab('transactions',this)">Transactions</button>
-    <button onclick="showAdminTab('referrals',this)">Referrals</button>
-  </div>
+  
+<div class="admin-tabs">
+  <button class="admin-tab active" data-section="overview"
+    onclick="showAdminSection('overview')">Overview</button>
+
+  <button class="admin-tab" data-section="members"
+    onclick="showAdminSection('members')">Members</button>
+
+  <button class="admin-tab" data-section="deposits"
+    onclick="showAdminSection('deposits')">Deposits</button>
+
+  <button class="admin-tab" data-section="withdrawals"
+    onclick="showAdminSection('withdrawals')">Withdrawals</button>
+
+  <button class="admin-tab" data-section="products"
+    onclick="showAdminSection('products')">Products</button>
+
+  <button class="admin-tab" data-section="orders"
+    onclick="showAdminSection('orders')">Purchases</button>
+
+  <button class="admin-tab" data-section="wallets"
+    onclick="showAdminSection('wallets')">Wallets</button>
+
+  <button class="admin-tab" data-section="transactions"
+    onclick="showAdminSection('transactions')">Transactions</button>
+
+  <button class="admin-tab" data-section="referrals"
+    onclick="showAdminSection('referrals')">Referrals</button>
+</div>
+
 
   <button class="admin-refresh" onclick="loadAdminDashboard()">
     ↻ REFRESH ADMIN DATA
