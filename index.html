@@ -2576,6 +2576,88 @@ function showAdminSection(sectionName) {
 </script>
 
 <script>
+ 
+window.loadMyPurchases = async function() {
+  try {
+    const { data: authData, error: authError } =
+      await scjClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    const user = authData.user;
+    if (!user) throw new Error('Please log in first.');
+
+    const { data, error } = await scjClient
+      .from('scj_orders')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const container = document.getElementById('myPurchasesList');
+    if (!container) return;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = '<p>No purchases yet.</p>';
+      return;
+    }
+
+    container.innerHTML = data.map(order => `
+      <div class="history-card">
+        <strong>${order.product_name || 'Wildlife Product'}</strong>
+        <p>Amount: ${Number(order.amount || order.price || 0).toLocaleString()} UGX</p>
+        <p>Status: ${order.status || 'Active'}</p>
+        <p>Date: ${order.created_at ? new Date(order.created_at).toLocaleDateString() : '—'}</p>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    console.error('Purchase loading error:', error);
+  }
+};
+
+
+window.loadMyTransactionHistory = async function() {
+  try {
+    const { data: authData, error: authError } =
+      await scjClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    const user = authData.user;
+    if (!user) throw new Error('Please log in first.');
+
+    const { data, error } = await scjClient
+      .from('scj_wallet_transactions')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const container = document.getElementById('transactionHistoryList');
+    if (!container) return;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = '<p>No transactions yet.</p>';
+      return;
+    }
+
+    container.innerHTML = data.map(transaction => `
+      <div class="history-card">
+        <strong>${transaction.type || 'Transaction'}</strong>
+        <p>Amount: ${Number(transaction.amount || 0).toLocaleString()} UGX</p>
+        <p>Status: ${transaction.status || 'Completed'}</p>
+        <p>Date: ${transaction.created_at ? new Date(transaction.created_at).toLocaleDateString() : '—'}</p>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    console.error('Transaction history loading error:', error);
+  }
+};
+
 
 window.submitSCJDeposit = async function() {
   try {
