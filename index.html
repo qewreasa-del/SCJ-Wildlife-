@@ -890,6 +890,272 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
   color:white;
   font-weight:900;
 }
+ 
+/* SCJ DASHBOARD MATCHING WALLET */
+
+.wallet-luxury {
+  padding: 15px;
+  color: #40512e;
+}
+
+.wallet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.wallet-eyebrow {
+  color: #719b42;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.wallet-heading h2 {
+  color: #40512e;
+  font-size: 22px;
+  margin: 6px 0;
+  font-weight: 900;
+}
+
+.wallet-heading p {
+  color: #77866b;
+  font-size: 12px;
+  margin: 0;
+}
+
+.wallet-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#dceaf3,#b9dca0);
+  color: #527d38;
+  border: 1px solid #c6d9ae;
+  border-radius: 15px;
+}
+
+.wallet-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+/* BALANCE CARD */
+
+.wallet-balance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 19px;
+  background: linear-gradient(135deg,#dceaf3 0%,#b9dca0 55%,#a6d451 100%);
+  border: 1px solid #a8c98b;
+  box-shadow: 0 7px 18px rgba(76,112,55,.13);
+}
+
+.wallet-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.wallet-card-top > span:first-child {
+  color: #405c35;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+.wallet-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #ffffffa8;
+  color: #397c38;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.wallet-status svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wallet-balance-card h1 {
+  margin: 18px 0;
+  font-size: 30px;
+  font-weight: 950;
+  color: #304e2d;
+  overflow-wrap: anywhere;
+}
+
+.wallet-gold-line {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg,#c49a3b,#f8e3a4,transparent);
+  margin: 12px 0;
+}
+
+.wallet-points-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wallet-small-label {
+  display: block;
+  color: #526b42;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+
+.wallet-points-row strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #77571f;
+  font-size: 18px;
+}
+
+.wallet-points-row strong svg {
+  width: 18px;
+  height: 18px;
+  color: #bd8d29;
+  fill: #f5d67c;
+}
+
+.wallet-card-animal {
+  font-size: 35px;
+}
+
+/* DEPOSIT AND WITHDRAW */
+
+.wallet-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 17px 0;
+}
+
+.wallet-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 16px 13px;
+  border-radius: 15px;
+  border: 1px solid #d5e3c5;
+  background: linear-gradient(135deg,#ffffff,#edf5e5);
+  color: #466b35;
+  box-shadow: 0 4px 12px rgba(70,100,45,.07);
+  cursor: pointer;
+}
+
+.withdraw-action {
+  background: linear-gradient(135deg,#fffdf5,#f5e8c9);
+  border-color: #e7d6a7;
+  color: #886523;
+}
+
+.wallet-action-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #dcebcf;
+}
+
+.withdraw-action .wallet-action-icon {
+  background: #f1e2bd;
+}
+
+.wallet-action-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.wallet-action strong {
+  font-size: 12px;
+  font-weight: 950;
+}
+
+.wallet-action small {
+  color: #7d8971;
+  font-size: 10px;
+}
+
+/* TRANSACTION HISTORY */
+
+.wallet-history-card {
+  padding: 16px;
+  border: 1px solid #dce7d1;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#ffffff,#f4f8ed);
+  box-shadow: 0 4px 12px rgba(70,100,45,.06);
+}
+
+.wallet-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.wallet-history-heading h3 {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #40512e;
+}
+
+.wallet-history-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #e5efda;
+  color: #5e9135;
+}
+
+.wallet-history-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.wallet-history-content {
+  margin-top: 13px;
+}
+
+.wallet-empty {
+  text-align: center;
+  padding: 22px 8px;
+  color: #647458;
+}
+
+.wallet-empty > svg {
+  width: 35px;
+  height: 35px;
+  color: #9ab47c;
+  margin-bottom: 8px;
+}
+
+.wallet-empty strong {
+  display: block;
+  font-size: 12px;
+  color: #526b42;
+}
+
+.wallet-empty p {
+  font-size: 11px;
+  color: #89947e;
+  margin-bottom: 0;
+}
+
 
 
 </style>
@@ -1077,26 +1343,27 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
  
 
+
 <!-- MY WALLET PAGE -->
 <section id="Wallet" class="page">
   <div class="wallet-luxury">
 
     <div class="wallet-heading">
       <div>
-        <span class="wallet-eyebrow">SCJ WILDLIFE COLLECTION</span>
+        <span class="wallet-eyebrow">🦁 SCJ WILDLIFE</span>
         <h2>MY WALLET</h2>
-        <p>Manage your funds and rewards</p>
+        <p>Your funds and reward points</p>
       </div>
       <div class="wallet-icon">
         <i data-lucide="wallet-cards"></i>
       </div>
     </div>
 
-    <!-- BALANCE CARD -->
+    <!-- MAIN BALANCE -->
     <div class="wallet-balance-card">
 
       <div class="wallet-card-top">
-        <span>TOTAL AVAILABLE BALANCE</span>
+        <span>AVAILABLE BALANCE</span>
         <span class="wallet-status">
           <i data-lucide="check-circle"></i> ACTIVE
         </span>
@@ -1108,21 +1375,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
       <div class="wallet-points-row">
         <div>
-          <span class="wallet-small-label">REWARD POINTS</span>
+          <span class="wallet-small-label">YOUR REWARD POINTS</span>
           <strong>
             <i data-lucide="star"></i>
             <span id="walletPoints">0 PTS</span>
           </strong>
         </div>
-
-        <div class="wallet-card-animal">
-          <i data-lucide="paw-print"></i>
-        </div>
-      </div>
-
-      <div class="wallet-card-footer">
-        <span>SCJ DIGITAL WALLET</span>
-        <span>SECURE ACCOUNT</span>
+        <div class="wallet-card-animal">🦁</div>
       </div>
 
     </div>
@@ -1136,13 +1395,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
           <i data-lucide="plus-circle"></i>
         </span>
         <strong>DEPOSIT</strong>
-        <small>Add funds</small>
+        <small>Add money to wallet</small>
       </button>
 
       <button class="wallet-action withdraw-action"
               onclick="showPage('Withdraw')">
         <span class="wallet-action-icon">
-          <i data-lucide="wallet-cards"></i>
+          <i data-lucide="arrow-up-circle"></i>
         </span>
         <strong>WITHDRAW</strong>
         <small>Request payout</small>
@@ -1150,13 +1409,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
 
     </div>
 
-    <!-- TRANSACTION HISTORY -->
+    <!-- TRANSACTIONS -->
     <div class="wallet-history-card">
 
       <div class="wallet-history-heading">
         <div>
-          <span class="wallet-eyebrow">ACCOUNT ACTIVITY</span>
-          <h3>Recent Transactions</h3>
+          <span class="wallet-eyebrow">YOUR ACTIVITY</span>
+          <h3>TRANSACTION HISTORY</h3>
         </div>
 
         <span class="wallet-history-icon">
@@ -1165,18 +1424,18 @@ button:focus-visible,input:focus-visible{outline:3px solid #4c8dce;outline-offse
       </div>
 
       <div id="walletHistory" class="wallet-history-content">
-        <p>No transactions yet.</p>
+        <div class="wallet-empty">
+          <i data-lucide="receipt-text"></i>
+          <strong>No transactions yet</strong>
+          <p>Your wallet transactions will appear here.</p>
+        </div>
       </div>
 
     </div>
 
-    <div class="wallet-security-note">
-      <i data-lucide="shield-check"></i>
-      Your wallet activity is protected.
-    </div>
-
   </div>
 </section>
+
 
 
 
